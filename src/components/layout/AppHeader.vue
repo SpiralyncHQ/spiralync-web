@@ -216,7 +216,7 @@
               <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="text-mist/60 hover:text-teal transition-colors" aria-label="GitHub">
                 <GithubIcon class="w-6 h-6" />
               </a>
-              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="text-mist/60 hover:text-teal transition-colors" aria-label="LinkedIn">
+              <a href="https://www.linkedin.com/company/spiralync" target="_blank" rel="noopener noreferrer" class="text-mist/60 hover:text-teal transition-colors" aria-label="LinkedIn">
                 <LinkedinIcon class="w-6 h-6" />
               </a>
             </div>
