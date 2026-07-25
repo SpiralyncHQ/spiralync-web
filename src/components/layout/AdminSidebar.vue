@@ -29,19 +29,50 @@
     </div>
 
     <!-- Navigation links -->
-    <nav class="flex-1 px-4 py-6 space-y-1 overflow-y-auto">
-      <router-link
-        v-for="item in navItems"
-        :key="item.path"
-        :to="item.path"
-        class="flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium text-mist/70 hover:bg-slate hover:text-white transition-all duration-200"
-        active-class="bg-teal! text-navy! font-semibold"
-        @click="$emit('close')"
-      >
-        <component :is="item.icon" class="w-5 h-5 flex-shrink-0" />
-        <span>{{ item.name }}</span>
-      </router-link>
-    </nav>
+    <div class="flex-1 px-4 py-6 space-y-6 overflow-y-auto flex flex-col justify-between">
+      <!-- Main Content Links -->
+      <nav class="space-y-1">
+        <router-link
+          v-for="item in mainNavItems"
+          :key="item.path"
+          :to="item.path"
+          class="flex items-center justify-between gap-3 px-4 py-3 rounded-lg text-sm font-medium text-mist/70 hover:bg-slate hover:text-white transition-all duration-200"
+          active-class="bg-teal! text-navy! font-semibold"
+          @click="$emit('close')"
+        >
+          <div class="flex items-center gap-3 truncate">
+            <component :is="item.icon" class="w-5 h-5 flex-shrink-0" />
+            <span>{{ item.name }}</span>
+          </div>
+          <span
+            v-if="item.name === 'Enquiries' && enquiriesStore.unreadCount > 0"
+            class="bg-teal text-navy text-xs font-bold px-2 py-0.5 rounded-full flex-shrink-0"
+          >
+            {{ enquiriesStore.unreadCount }}
+          </span>
+        </router-link>
+      </nav>
+
+      <!-- Security & Administration Section (Bottom partitioned) -->
+      <div v-if="authStore.isSuperAdmin" class="pt-4 border-t border-slate/20 space-y-3 mt-auto">
+        <p class="px-4 text-[10px] font-bold text-teal uppercase tracking-wider select-none">
+          Administration
+        </p>
+        <nav class="space-y-1">
+          <router-link
+            v-for="item in adminNavItems"
+            :key="item.path"
+            :to="item.path"
+            class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-xs font-medium text-mist/60 hover:bg-slate hover:text-white transition-all duration-200"
+            active-class="bg-teal! text-navy! font-semibold"
+            @click="$emit('close')"
+          >
+            <component :is="item.icon" class="w-4 h-4 flex-shrink-0" />
+            <span>{{ item.name }}</span>
+          </router-link>
+        </nav>
+      </div>
+    </div>
 
     <!-- Footer Profile/Logout -->
     <div class="p-4 border-t border-slate bg-slate/30">
@@ -68,6 +99,7 @@
 <script setup lang="ts">
 import { useRouter } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
+import { useEnquiriesStore } from '@/stores/enquiries'
 import {
   LayoutDashboard as DashboardIcon,
   FileText as BlogIcon,
@@ -76,6 +108,9 @@ import {
   Briefcase as CareersIcon,
   Inbox as EnquiriesIcon,
   Settings as SettingsIcon,
+  History as HistoryIcon,
+  Users as UsersIcon,
+  MessageSquare as ReviewsIcon,
   X as XIcon,
   LogOut as LogOutIcon
 } from 'lucide-vue-next'
@@ -89,16 +124,23 @@ defineEmits<{
 }>()
 
 const authStore = useAuthStore()
+const enquiriesStore = useEnquiriesStore()
 const router = useRouter()
 
-const navItems = [
+const mainNavItems = [
   { name: 'Dashboard', path: '/tty_admin/dashboard', icon: DashboardIcon },
   { name: 'Blog Posts', path: '/tty_admin/blog', icon: BlogIcon },
   { name: 'Projects', path: '/tty_admin/projects', icon: ProjectsIcon },
   { name: 'Categories', path: '/tty_admin/categories', icon: CategoriesIcon },
   { name: 'Careers', path: '/tty_admin/careers', icon: CareersIcon },
+  { name: 'Reviews', path: '/tty_admin/reviews', icon: ReviewsIcon },
   { name: 'Enquiries', path: '/tty_admin/enquiries', icon: EnquiriesIcon },
   { name: 'Settings', path: '/tty_admin/settings', icon: SettingsIcon }
+]
+
+const adminNavItems = [
+  { name: 'Audit Logs', path: '/tty_admin/audit_logs', icon: HistoryIcon },
+  { name: 'Admins', path: '/tty_admin/users', icon: UsersIcon }
 ]
 
 async function handleLogout() {

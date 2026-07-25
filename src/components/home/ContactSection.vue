@@ -19,13 +19,13 @@
             <div>
               <h4 class="font-bold text-navy text-xs uppercase tracking-wide mb-1">Headquarters</h4>
               <address class="not-italic font-light leading-relaxed">
-                Temple Quay House<br />
-                2 The Square, Temple Quay<br />
-                London NW1 6DG<br />
+                71-75 Shelton Street<br />
+                Covent Garden<br />
+                London, WC2H 9JQ<br />
                 United Kingdom
               </address>
               <a
-                href="https://maps.google.com/?q=Temple+Quay+House+2+The+Square+Temple+Quay+Bristol+BS1+6DG"
+                href="https://maps.google.com/?q=71-75+Shelton+Street+Covent+Garden+London+WC2H+9JQ"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="inline-block text-teal hover:underline text-xs font-semibold mt-1"
@@ -128,7 +128,7 @@
         <div class="lg:col-span-4 space-y-4" data-reveal data-reveal-delay="0.2">
           <div class="w-full aspect-[4/3] rounded-card overflow-hidden shadow-md border border-border relative">
             <iframe
-              src="https://maps.google.com/maps?q=Temple%20Quay%20Bristol&t=&z=14&ie=UTF8&iwloc=&output=embed"
+              src="https://maps.google.com/maps?q=71-75%20Shelton%20Street%20Covent%20Garden%20London%20WC2H%209JQ&t=&z=14&ie=UTF8&iwloc=&output=embed"
               class="absolute inset-0 w-full h-full border-0"
               allowfullscreen
               loading="lazy"
@@ -151,11 +151,11 @@ import { ref } from 'vue'
 import { Check as CheckIcon } from 'lucide-vue-next'
 import { collection, addDoc } from 'firebase/firestore'
 import { db } from '@/firebase/config'
-import { useEmailJS } from '@/composables/useEmailJS'
+import { useWeb3Forms } from '@/composables/useWeb3Forms'
 import AppCard from '@/components/common/AppCard.vue'
 import AppButton from '@/components/common/AppButton.vue'
 
-const { sending, sendEmail } = useEmailJS()
+const { sending, sendForm } = useWeb3Forms()
 
 const isSuccess = ref(false)
 const firebaseError = ref('')
@@ -234,19 +234,14 @@ async function handleContactSubmit() {
   firebaseError.value = ''
 
   try {
-    const templateId = import.meta.env.VITE_EMAILJS_CONTACT_TEMPLATE_ID || ''
-
-    // 1. EmailJS Send
-    if (templateId) {
-      await sendEmail(templateId, {
-        from_name: form.value.name,
-        from_email: form.value.email,
-        subject: form.value.subject,
-        message: form.value.message
-      })
-    } else {
-      console.warn('VITE_EMAILJS_CONTACT_TEMPLATE_ID not configured. Skipping EmailJS.')
-    }
+    // 1. Web3Forms Send
+    await sendForm({
+      name: form.value.name,
+      email: form.value.email,
+      subject: form.value.subject,
+      message: form.value.message,
+      from_name: 'Spiralync Contact Form'
+    })
 
     // 2. Firestore Add
     try {
@@ -265,11 +260,8 @@ async function handleContactSubmit() {
     isSuccess.value = true
   } catch (err: any) {
     console.error('Contact submit error:', err)
-    if (err.message && err.message.includes('not configured')) {
-      isSuccess.value = true
-    } else {
-      firebaseError.value = err.message || 'Submission failed. Please check inputs and retry.'
-    }
+    firebaseError.value = err.message || 'Submission failed. Please check inputs and retry.'
   }
 }
 </script>
+

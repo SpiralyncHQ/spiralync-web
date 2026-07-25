@@ -84,3 +84,75 @@
     opacity: 1 !important;
   }
 }
+
+/* Dark Mode Override System */
+html.dark body {
+  background-color: #0b0f19 !important;
+  color: #f1f5f9 !important;
+}
+
+/* Sidebar theme should remain custom dark but adapt slightly */
+html.dark aside.bg-navy {
+  background-color: #0d131f !important;
+  border-color: #1e293b !important;
+}
+
+/* Header & Card dark overrides */
+html.dark header.bg-white {
+  background-color: #151b26 !important;
+  border-color: #243048 !important;
+}
+
+html.dark header.bg-white h2,
+html.dark header.bg-white span,
+html.dark header.bg-white p {
+  color: #f8fafc !important;
+}
+
+html.dark .bg-white {
+  background-color: #151b26 !important;
+}
+
+html.dark .border-border {
+  border-color: #243048 !important;
+}
+
+html.dark .text-navy {
+  color: #f8fafc !important;
+}
+
+html.dark .text-charcoal {
+  color: #e2e8f0 !important;
+}
+
+html.dark .text-mid {
+  color: #94a3b8 !important;
+}
+
+html.dark .bg-mist {
+  background-color: #1e293b !important;
+}
+
+html.dark .border-slate {
+  border-color: #1e293b !important;
+}
+
+html.dark input, 
+html.dark textarea, 
+html.dark select {
+  background-color: #1e293b !important;
+  border-color: #243048 !important;
+  color: #f1f5f9 !important;
+}
+
+html.dark input::placeholder, 
+html.dark textarea::placeholder {
+  color: #64748b !important;
+}
+
+/* Smooth theme transitions */
+body, header, aside, .bg-white, .border-border, input, textarea, select, button, a {
+  transition: background-color 0.25s cubic-bezier(0.4, 0, 0.2, 1), 
+              border-color 0.25s cubic-bezier(0.4, 0, 0.2, 1), 
+              color 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}

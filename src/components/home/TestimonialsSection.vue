@@ -104,7 +104,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, onMounted } from 'vue'
 import { Swiper, SwiperSlide } from 'swiper/vue'
 import { Autoplay, Navigation } from 'swiper/modules'
 import { ChevronLeft as ChevronLeftIcon, ChevronRight as ChevronRightIcon } from 'lucide-vue-next'
@@ -116,6 +116,10 @@ import 'swiper/css'
 import 'swiper/css/navigation'
 
 const contentStore = useContentStore()
+
+onMounted(() => {
+  contentStore.fetchTestimonials()
+})
 
 const mockTestimonials = [
   {

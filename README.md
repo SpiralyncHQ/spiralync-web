@@ -23,13 +23,17 @@ The site is designed to serve multiple business objectives simultaneously: conve
 | Routing | Vue Router 4 |
 | State | Pinia |
 | Backend/DB | Firebase (Firestore + Storage + Auth) |
-| Email | EmailJS (contact + quote + careers forms) |
+| Email | EmailJS (careers) / Web3Forms (contact + quote) |
 | Rich Text | Tiptap (blog editor in CMS) |
 | Hosting | Netlify (recommended) |
 
 ---
 
 ## Features
+
+### General & Theme
+- **Light & Dark Modes:** Global theme switch button available in both public navigation and admin layouts. Preferences persist in `localStorage` and smoothly transition backgrounds, cards, text, and inputs.
+- **Database Seeder:** Automatically populates database tables with default categories, projects, settings, careers, and blog posts if the Firestore console is empty.
 
 ### Public Website
 
@@ -68,11 +72,11 @@ The site is designed to serve multiple business objectives simultaneously: conve
 
 ### Admin CMS (`/tty_admin`)
 
-Protected by Firebase Authentication (email + password). No public registration — access is granted manually.
+Protected by Firebase Authentication (email + password). Role-based security checks (Super Admin vs. Admin) block access to administrative controls dynamically. Custom styled warning and confirmation modals replace browser-native alert prompts.
 
 #### Dashboard
-- Overview cards: total blog posts, active projects, open roles, unread contact enquiries, unread quote requests
-- Recent activity feed
+- **Clickable Metrics:** Cards act as shortcuts to navigate to their corresponding CMS screen.
+- **Dynamic Database Counts:** Automatically pulls actual record lengths from Firestore collections.
 
 #### Blog Manager
 - Create, edit, delete blog posts
@@ -81,30 +85,36 @@ Protected by Firebase Authentication (email + password). No public registration 
 - Category assignment
 - Publish / Draft toggle
 - SEO fields: meta title, meta description, slug (auto-generated from title, editable)
+- **Draft Auto-Saver:** Automatically saves draft progress every 30 seconds with clean saved indicators.
+- **Read-Only Author:** Sets author values matching the logged-in administrator's email.
 
 #### Projects Manager
 - Add, edit, delete projects
 - Category assignment via dropdown (categories are themselves manageable — see below)
 - Fields: title, short description, full description, image upload, website URL, App Store URL, Google Play URL
-- Drag-to-reorder within category
+- **Drag Reordering:** Custom HTML5 drag-and-drop sort order updates written to Firestore in batches.
 
 #### Project Categories Manager
 - Full CRUD for project categories (e.g. Websites, Mobile Apps, Tech Innovations, and any future additions)
 - Category name, slug, display icon (emoji or icon name), sort order
+- **Deletion Safeguards:** Blocks category deletion if active projects are assigned to it.
 
 #### Careers Manager
 - Post, edit, archive job listings
 - Fields: role title, department, location, employment type, salary range (optional), role description (rich text), responsibilities, requirements, application deadline
+- **Applicant Resumes:** Expanding candidate modal listing job applicants with downloadable attachment links.
 
 #### Enquiries Inbox
-- View all contact form submissions and quote requests
-- Mark as read / archive
-- Respond via email link
+- View all contact form submissions and quote requests in filtered tabs (All, Contact, Quotes, Unread)
+- Toggle read status, soft archive, or permanently delete inquiries
+- Exposes quick mailto links for responses
 
-#### Settings
+#### Settings & Super Admin Modules
 - Update company details surfaced on the site (address, phone, email, Google Maps URL)
 - Manage Terms of Service and Privacy Policy content (rich text)
 - Change admin password
+- **Admins Management (`/tty_admin/users`)** *(Super Admin only)*: Invite colleagues, set default credentials, and modify roles using a browser-sandboxed secondary app registration engine.
+- **Audit Logs Trail (`/tty_admin/audit_logs`)** *(Super Admin only)*: Access a chronological table of system updates (creates, edits, deletions, publishes, archives, and login events).
 
 ---
 
@@ -152,6 +162,7 @@ spiralync/
 │   ├── composables/
 │   │   ├── useFirestore.ts
 │   │   ├── useEmailJS.ts
+│   │   ├── useWeb3Forms.ts
 │   │   └── useModal.ts
 │   ├── firebase/
 │   │   └── config.ts           # Firebase initialisation
@@ -187,6 +198,10 @@ VITE_EMAILJS_CONTACT_TEMPLATE_ID=
 VITE_EMAILJS_QUOTE_TEMPLATE_ID=
 VITE_EMAILJS_CAREERS_TEMPLATE_ID=
 VITE_EMAILJS_PUBLIC_KEY=
+
+# Web3Forms
+VITE_WEB3FORMS_ACCESS_KEY=
+VITE_WEB3FORMS_QUOTE_ACCESS_KEY=
 ```
 
 ---

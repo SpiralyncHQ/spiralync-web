@@ -94,13 +94,36 @@
               @click.prevent="handleScrollNav('contact')"
             >Contact</a>
             
+            <!-- Theme Toggle Button -->
+            <button
+              type="button"
+              class="p-2 rounded-lg cursor-pointer focus:outline-none transition-colors mr-2"
+              :class="[isSolid ? 'text-navy hover:bg-mist' : 'text-white hover:bg-white/10']"
+              @click="toggleTheme"
+              :aria-label="isDark ? 'Switch to light theme' : 'Switch to dark theme'"
+            >
+              <SunIcon v-if="isDark" class="w-5 h-5 text-teal" />
+              <MoonIcon v-else class="w-5 h-5" />
+            </button>
+            
             <AppButton variant="teal" size="sm" @click="handleScrollNav('contact')">
               Get a Quote
             </AppButton>
           </nav>
 
           <!-- Mobile Menu Trigger -->
-          <div class="flex md:hidden">
+          <div class="flex items-center gap-2 md:hidden">
+            <!-- Theme Toggle Button -->
+            <button
+              type="button"
+              class="p-2 rounded-lg cursor-pointer focus:outline-none transition-colors"
+              :class="[isSolid ? 'text-navy hover:bg-mist' : 'text-white hover:bg-white/10']"
+              @click="toggleTheme"
+              :aria-label="isDark ? 'Switch to light theme' : 'Switch to dark theme'"
+            >
+              <SunIcon v-if="isDark" class="w-5 h-5 text-teal" />
+              <MoonIcon v-else class="w-5 h-5" />
+            </button>
             <button
               type="button"
               class="inline-flex items-center justify-center p-2 rounded-lg focus:outline-none transition-colors cursor-pointer"
@@ -207,13 +230,15 @@
 <script setup lang="ts">
 import { ref, watch, onMounted, onUnmounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { Menu as MenuIcon, X as XIcon, Github as GithubIcon, Linkedin as LinkedinIcon } from 'lucide-vue-next'
+import { Menu as MenuIcon, X as XIcon, Github as GithubIcon, Linkedin as LinkedinIcon, Sun as SunIcon, Moon as MoonIcon } from 'lucide-vue-next'
 import { doc, onSnapshot } from 'firebase/firestore'
 import { db } from '@/firebase/config'
+import { useTheme } from '@/composables/useTheme'
 import AppButton from '@/components/common/AppButton.vue'
 
 const route = useRoute()
 const router = useRouter()
+const { isDark, toggleTheme } = useTheme()
 
 const scrollY = ref(0)
 const isMobileMenuOpen = ref(false)

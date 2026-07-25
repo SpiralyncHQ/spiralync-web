@@ -77,6 +77,7 @@ export interface Enquiry {
   budget?: string
   timeline?: string
   read: boolean
+  archived?: boolean
   createdAt: Timestamp
 }
 

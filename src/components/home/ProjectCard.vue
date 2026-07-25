@@ -11,10 +11,17 @@
         v-if="project.imageUrl"
         :src="project.imageUrl"
         :alt="project.title"
-        class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-104"
+        loading="lazy"
+        class="w-full h-full object-cover transition-all duration-500 group-hover:scale-104"
+        :class="[isLoaded ? 'opacity-100 scale-100' : 'opacity-0 scale-95']"
+        @load="isLoaded = true"
       />
+      
+      <!-- Loading shimmer skeleton placeholder -->
+      <div v-if="!isLoaded" class="absolute inset-0 bg-gradient-to-r from-mist/50 via-mist/80 to-mist/50 animate-pulse"></div>
+
       <!-- Category Badge -->
-      <span class="absolute top-4 left-4 bg-teal text-white text-[10px] font-semibold tracking-wider uppercase px-2.5 py-1 rounded-full shadow-xs">
+      <span class="absolute top-4 left-4 bg-teal text-white text-[10px] font-semibold tracking-wider uppercase px-2.5 py-1 rounded-full shadow-xs z-10">
         {{ getCategoryName(project.category) }}
       </span>
     </div>
@@ -38,6 +45,7 @@
 </template>
 
 <script setup lang="ts">
+import { ref } from 'vue'
 import type { Project } from '@/types'
 import { useContentStore } from '@/stores/content'
 import AppCard from '@/components/common/AppCard.vue'
@@ -51,6 +59,7 @@ defineEmits<{
 }>()
 
 const contentStore = useContentStore()
+const isLoaded = ref(false)
 
 function getCategoryName(catId: string): string {
   // If store categories are empty, return fallback name based on id

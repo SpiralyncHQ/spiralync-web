@@ -67,10 +67,28 @@ const routes = [
     meta: { requiresAuth: true }
   },
   {
+    path: '/tty_admin/reviews',
+    name: 'AdminReviews',
+    component: () => import('@/views/admin/AdminReviews.vue'),
+    meta: { requiresAuth: true }
+  },
+  {
     path: '/tty_admin/settings',
     name: 'AdminSettings',
     component: () => import('@/views/admin/AdminSettings.vue'),
     meta: { requiresAuth: true }
+  },
+  {
+    path: '/tty_admin/audit_logs',
+    name: 'AdminAuditLogs',
+    component: () => import('@/views/admin/AdminAuditLogs.vue'),
+    meta: { requiresAuth: true, requiresSuperAdmin: true }
+  },
+  {
+    path: '/tty_admin/users',
+    name: 'AdminUsers',
+    component: () => import('@/views/admin/AdminUsers.vue'),
+    meta: { requiresAuth: true, requiresSuperAdmin: true }
   }
 ]
 
@@ -110,9 +128,12 @@ router.beforeEach(async (to, _from, next) => {
   }
 
   const isAuthenticated = authStore.isAuthenticated
+  const isSuperAdmin = authStore.isSuperAdmin
 
   if (to.meta.requiresAuth && !isAuthenticated) {
     next('/tty_admin')
+  } else if (to.meta.requiresSuperAdmin && !isSuperAdmin) {
+    next('/tty_admin/dashboard')
   } else if (to.meta.guestOnly && isAuthenticated) {
     next('/tty_admin/dashboard')
   } else {

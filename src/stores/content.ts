@@ -16,6 +16,7 @@ export const useContentStore = defineStore('content', () => {
   const error = ref<string | null>(null)
 
   async function fetchProjects() {
+    if (projects.value.length > 0) return
     loading.value = true
     error.value = null
     try {
@@ -30,6 +31,7 @@ export const useContentStore = defineStore('content', () => {
   }
 
   async function fetchCategories() {
+    if (categories.value.length > 0) return
     loading.value = true
     error.value = null
     try {
@@ -44,6 +46,7 @@ export const useContentStore = defineStore('content', () => {
   }
 
   async function fetchBlogPosts() {
+    if (blogPosts.value.length > 0) return
     loading.value = true
     error.value = null
     try {
@@ -58,6 +61,7 @@ export const useContentStore = defineStore('content', () => {
   }
 
   async function fetchCareers() {
+    if (careers.value.length > 0) return
     loading.value = true
     error.value = null
     try {
@@ -66,6 +70,21 @@ export const useContentStore = defineStore('content', () => {
       careers.value = querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as unknown as CareerListing))
     } catch (err: any) {
       error.value = err.message || 'Failed to fetch careers'
+    } finally {
+      loading.value = false
+    }
+  }
+
+  async function fetchTestimonials() {
+    if (testimonials.value.length > 0) return
+    loading.value = true
+    error.value = null
+    try {
+      const q = query(collection(db, 'testimonials'), orderBy('order', 'asc'))
+      const querySnapshot = await getDocs(q)
+      testimonials.value = querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as unknown as Testimonial))
+    } catch (err: any) {
+      error.value = err.message || 'Failed to fetch testimonials'
     } finally {
       loading.value = false
     }
@@ -83,6 +102,7 @@ export const useContentStore = defineStore('content', () => {
     fetchProjects,
     fetchCategories,
     fetchBlogPosts,
-    fetchCareers
+    fetchCareers,
+    fetchTestimonials
   }
 })

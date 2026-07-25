@@ -41,7 +41,7 @@
                 <CheckIcon class="w-8 h-8" />
               </div>
               <h3 class="font-display font-bold text-white text-2xl">Request Received!</h3>
-              <p class="font-body text-slate-300 text-sm max-w-sm font-light leading-relaxed">
+              <p class="font-body text-black text-sm max-w-sm font-light  leading-relaxed">
                 Thanks! We have logged your request. We'll be in touch within one business day.
               </p>
               <AppButton variant="teal" size="sm" @click="resetForm">
@@ -83,7 +83,7 @@
                   v-model="form.company"
                   type="text"
                   class="w-full px-4 py-2.5 border border-slate/50 rounded-lg focus:outline-hidden focus:border-teal focus:ring-1 focus:ring-teal bg-white/5 text-navy"
-                  placeholder="Reisty Systems Ltd"
+                  placeholder="Company / Organisation (Optional)"
                 />
               </div>
 
@@ -180,11 +180,11 @@ import { ref } from 'vue'
 import { Check as CheckIcon } from 'lucide-vue-next'
 import { collection, addDoc } from 'firebase/firestore'
 import { db } from '@/firebase/config'
-import { useEmailJS } from '@/composables/useEmailJS'
+import { useWeb3Forms } from '@/composables/useWeb3Forms'
 import AppCard from '@/components/common/AppCard.vue'
 import AppButton from '@/components/common/AppButton.vue'
 
-const { sending, sendEmail } = useEmailJS()
+const { sending, sendForm } = useWeb3Forms('VITE_WEB3FORMS_QUOTE_ACCESS_KEY')
 
 const isSuccess = ref(false)
 const firebaseError = ref('')
@@ -287,22 +287,25 @@ async function handleQuoteSubmit() {
   firebaseError.value = ''
 
   try {
-    const templateId = import.meta.env.VITE_EMAILJS_QUOTE_TEMPLATE_ID || ''
+    // Format the email message body with clean multiline layout separation
+    const formattedMessage = `
+Project Type: ${form.value.projectType}
+Budget Range: ${form.value.budget}
+Ideal Timeline: ${form.value.timeline}
+Company: ${form.value.company || 'N/A'}
 
-    // 1. Send Email via EmailJS
-    if (templateId) {
-      await sendEmail(templateId, {
-        from_name: form.value.name,
-        from_email: form.value.email,
-        company: form.value.company || 'N/A',
-        project_type: form.value.projectType,
-        budget: form.value.budget,
-        timeline: form.value.timeline,
-        message: form.value.brief
-      })
-    } else {
-      console.warn('VITE_EMAILJS_QUOTE_TEMPLATE_ID not configured. Skipping EmailJS.')
-    }
+Brief Description:
+${form.value.brief}
+`.trim()
+
+    // 1. Send via Web3Forms
+    await sendForm({
+      name: form.value.name,
+      email: form.value.email,
+      subject: `New Quote Request: ${form.value.projectType}`,
+      message: formattedMessage,
+      from_name: 'Spiralync Quote Request'
+    })
 
     // 2. Write to Firestore enquiries collection
     try {
@@ -325,14 +328,8 @@ async function handleQuoteSubmit() {
     isSuccess.value = true
   } catch (err: any) {
     console.error('Submission failed:', err)
-    
-    // Handle configuration fallback cases (dev/local modes)
-    if (err.message && err.message.includes('not configured')) {
-      console.info('Local mockup successful.')
-      isSuccess.value = true
-    } else {
-      firebaseError.value = err.message || 'An error occurred during submission. Please try again.'
-    }
+    firebaseError.value = err.message || 'An error occurred during submission. Please try again.'
   }
 }
+
 </script>

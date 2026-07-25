@@ -104,14 +104,14 @@
             Get in Touch
           </h4>
           <address class="text-sm font-light text-slate-300 not-italic leading-relaxed">
-            Temple Quay House<br />
-            2 The Square, Temple Quay<br />
-            London NW1 6DG<br />
+            71-75 Shelton Street<br />
+            Covent Garden<br />
+            London, WC2H 9JQ<br />
             United Kingdom
           </address>
           <div class="space-y-2 text-sm font-light pt-2">
             <a
-              href="https://maps.google.com/?q=Temple+Quay+House+2+The+Square+Temple+Quay+Bristol+BS1+6DG"
+              href="https://maps.google.com/?q=71-75+Shelton+Street+Covent+Garden+London+WC2H+9JQ"
               target="_blank"
               rel="noopener noreferrer"
               class="block text-teal hover:underline text-xs tracking-wide"
@@ -183,7 +183,7 @@
           <p>
             Data Controller: Spiralync Ltd<br />
             Email: <a href="mailto:info@spiralync.com" class="text-teal hover:underline font-medium">info@spiralync.com</a><br />
-            Address: Temple Quay House, 2 The Square, Temple Quay, Bristol BS1 6DG
+            Address: 71-75 Shelton Street, Covent Garden, London, WC2H 9JQ
           </p>
         </div>
       </div>

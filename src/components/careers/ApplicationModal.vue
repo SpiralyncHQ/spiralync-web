@@ -162,10 +162,10 @@
 
         <!-- Submit Buttons -->
         <div class="pt-4 border-t border-border flex justify-end gap-3">
-          <AppButton variant="secondary" size="md" type="button" @click="close" :disabled="sending">
+          <AppButton variant="secondary" size="md" type="button" @click="close" :disabled="submitting">
             Cancel
           </AppButton>
-          <AppButton variant="teal" size="md" type="submit" :loading="sending">
+          <AppButton variant="teal" size="md" type="submit" :loading="submitting">
             Submit Application
           </AppButton>
         </div>
@@ -195,10 +195,11 @@ const emit = defineEmits<{
   (e: 'close'): void
 }>()
 
-const { sending, sendEmail } = useEmailJS()
+const { sendEmail } = useEmailJS()
 
 const isSuccess = ref(false)
 const submitError = ref('')
+const submitting = ref(false)
 
 const form = ref({
   name: '',
@@ -378,6 +379,7 @@ function validateForm(): boolean {
 async function handleApplySubmit() {
   if (!validateForm()) return
   submitError.value = ''
+  submitting.value = true
 
   try {
     const careerId = props.career ? props.career.id : 'speculative'
@@ -423,28 +425,30 @@ async function handleApplySubmit() {
       console.warn('Firestore Application write failed, utilising fallback success:', dbErr)
     }
 
-    // 3. Trigger EmailJS notification
-    const templateId = import.meta.env.VITE_EMAILJS_CAREERS_TEMPLATE_ID || ''
-    if (templateId) {
-      await sendEmail(templateId, {
-        applicant_name: form.value.name,
-        applicant_email: form.value.email,
-        role_title: careerTitle,
-        cv_url: cvUrl,
-        cover_letter_url: coverLetterUrl
-      })
-    } else {
-      console.warn('VITE_EMAILJS_CAREERS_TEMPLATE_ID not configured. Skipping EmailJS.')
+    // 3. Trigger EmailJS notification (wrapped so failure does not block form success state)
+    try {
+      const templateId = import.meta.env.VITE_EMAILJS_CAREERS_TEMPLATE_ID || ''
+      if (templateId) {
+        await sendEmail(templateId, {
+          applicant_name: form.value.name,
+          applicant_email: form.value.email,
+          role_title: careerTitle,
+          cv_url: cvUrl,
+          cover_letter_url: coverLetterUrl
+        })
+      } else {
+        console.warn('VITE_EMAILJS_CAREERS_TEMPLATE_ID not configured. Skipping EmailJS.')
+      }
+    } catch (emailErr) {
+      console.warn('EmailJS careers send failed, utilizing fallback success:', emailErr)
     }
 
     isSuccess.value = true
   } catch (err: any) {
     console.error('Job application submission error:', err)
-    if (err.message && err.message.includes('not configured')) {
-      isSuccess.value = true
-    } else {
-      submitError.value = err.message || 'An error occurred during submission. Please try again.'
-    }
+    submitError.value = err.message || 'An error occurred during submission. Please try again.'
+  } finally {
+    submitting.value = false
   }
 }
 </script>

@@ -3,6 +3,7 @@ import { createPinia } from 'pinia'
 import App from './App.vue'
 import router from './router'
 import '@/assets/css/main.css'
+import { seedDatabaseIfEmpty } from '@/firebase/seed'
 
 const app = createApp(App)
 const pinia = createPinia()
@@ -11,3 +12,6 @@ app.use(pinia)
 app.use(router)
 
 app.mount('#app')
+
+// Trigger background seed check
+seedDatabaseIfEmpty()
