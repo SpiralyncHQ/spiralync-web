@@ -6,42 +6,18 @@
     aria-hidden="true"
     @click="skip"
   >
-    <!-- Logo and Brand Group -->
     <div class="flex flex-col items-center gap-6">
       <div class="flex items-center gap-4">
-        <!-- SVG C Logo Mark -->
-        <svg
-          class="h-16 w-16 sm:h-20 sm:w-20 overflow-visible"
-          viewBox="0 0 100 100"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <!-- Outer Spiral Arc -->
-          <path
-            class="c-path"
-            :class="{
-              'draw-animate': !reducedMotion && isDrawingActive,
-              'completed': drawCompleted,
-              'reduced-motion-state': reducedMotion
-            }"
-            d="M 68 32 A 25 25 0 1 0 50 75"
-            stroke-width="12"
-            stroke-linecap="round"
-          />
-          <!-- Inner Spiral Arc -->
-          <path
-            class="chevron-path"
-            :class="{
-              'draw-animate-chevron': !reducedMotion && isChevronActive,
-              'reduced-motion-state-chevron': reducedMotion
-            }"
-            d="M 50 75 A 15 15 0 0 0 50 45 A 5 5 0 0 0 50 55"
-            stroke-width="8"
-            stroke-linecap="round"
-          />
-        </svg>
+        <img
+          src="@/assets/logo.png"
+          class="h-16 w-16 sm:h-20 sm:w-20 object-contain splash-logo"
+          :class="{
+            'fade-in-logo': !reducedMotion && isDrawingActive,
+            'reduced-motion-logo': reducedMotion
+          }"
+          alt="Spiralync Logo"
+        />
 
-        <!-- Wordmark -->
         <div
           class="wordmark-container"
           :class="{ 'fade-in': showWordmark, 'reduced-motion-instant': reducedMotion }"
@@ -51,7 +27,6 @@
         </div>
       </div>
 
-      <!-- Tagline -->
       <div
         class="tagline-container"
         :class="{ 'fade-up': showTagline, 'reduced-motion-instant': reducedMotion }"
@@ -60,7 +35,6 @@
       </div>
     </div>
 
-    <!-- Skip Indicator -->
     <div
       v-if="showSkip"
       class="fixed bottom-8 right-8 text-xs font-body font-light text-white/40 tracking-wider transition-opacity duration-300"
@@ -188,40 +162,21 @@ onMounted(() => {
   transition: opacity 0.40s ease-out;
 }
 
-/* SVG Arc Path */
-.c-path {
-  stroke: #00C896;
-  fill: transparent;
-  stroke-dasharray: 200;
-  stroke-dashoffset: 200;
-  transition: fill 0.6s ease, stroke 0.6s ease;
+/* Splash Logo Image */
+.splash-logo {
+  opacity: 0;
+  transform: scale(0.9);
 }
 
-.c-path.draw-animate {
-  animation: drawStroke 0.6s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+.splash-logo.fade-in-logo {
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity 0.6s cubic-bezier(0.25, 1, 0.5, 1), transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
-.c-path.completed {
-  stroke: #FFFFFF;
-  fill: transparent;
-}
-
-/* SVG Chevron Path */
-.chevron-path {
-  stroke: #00C896;
-  fill: transparent;
-  stroke-dasharray: 80;
-  stroke-dashoffset: 80;
-}
-
-.chevron-path.draw-animate-chevron {
-  animation: drawStroke 0.4s cubic-bezier(0.25, 1, 0.5, 1) forwards;
-}
-
-@keyframes drawStroke {
-  to {
-    stroke-dashoffset: 0;
-  }
+.splash-logo.reduced-motion-logo {
+  opacity: 1;
+  transform: scale(1);
 }
 
 /* Wordmark Animations */
@@ -259,17 +214,6 @@ onMounted(() => {
 }
 
 /* Reduced Motion CSS States */
-.reduced-motion-state {
-  stroke-dashoffset: 0;
-  stroke: #FFFFFF;
-  fill: transparent;
-}
-
-.reduced-motion-state-chevron {
-  stroke-dashoffset: 0;
-  stroke: #00C896;
-}
-
 .reduced-motion-instant {
   opacity: 1 !important;
   transform: none !important;

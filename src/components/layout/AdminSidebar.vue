@@ -6,17 +6,8 @@
     <!-- Header/Logo Area -->
     <div class="h-20 flex items-center justify-between px-6 border-b border-slate">
       <router-link to="/tty_admin/dashboard" class="flex items-center gap-2">
-        <svg class="h-8 w-auto" viewBox="0 0 500 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <g transform="translate(10, 10)">
-            <!-- Outer Spiral Arc -->
-            <path d="M 68 32 A 25 25 0 1 0 50 75" fill="none" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round" />
-            <!-- Inner Spiral Arc -->
-            <path d="M 50 75 A 15 15 0 0 0 50 45 A 5 5 0 0 0 50 55" fill="none" stroke="#00C896" stroke-width="8" stroke-linecap="round" />
-          </g>
-          <text x="130" y="70" font-family="'Plus Jakarta Sans', sans-serif" font-size="42" font-weight="800">
-            <tspan fill="#FFFFFF">Admin</tspan>
-          </text>
-        </svg>
+        <img src="@/assets/logo.png" class="h-7 w-auto object-contain" alt="Spiralync Logo" />
+        <span class="font-display font-extrabold text-xl text-white">Admin</span>
       </router-link>
       <button
         type="button"

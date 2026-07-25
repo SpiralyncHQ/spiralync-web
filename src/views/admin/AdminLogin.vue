@@ -3,18 +3,10 @@
     <div class="max-w-md w-full">
       <AppCard class="border-0 shadow-2xl">
         <div class="space-y-6 text-center font-body mb-6">
-          <svg class="h-16 w-auto mx-auto" viewBox="0 0 500 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <g transform="translate(10, 10)">
-              <!-- Outer Spiral Arc -->
-              <path d="M 68 32 A 25 25 0 1 0 50 75" fill="none" stroke="#0A2540" stroke-width="12" stroke-linecap="round" />
-              <!-- Inner Spiral Arc -->
-              <path d="M 50 75 A 15 15 0 0 0 50 45 A 5 5 0 0 0 50 55" fill="none" stroke="#00C896" stroke-width="8" stroke-linecap="round" />
-            </g>
-            <text x="130" y="70" font-family="'Plus Jakarta Sans', sans-serif" font-size="42" font-weight="800">
-              <tspan fill="#0A2540">Spira</tspan>
-              <tspan fill="#00C896">lync</tspan>
-            </text>
-          </svg>
+          <div class="flex items-center justify-center gap-3">
+            <img src="@/assets/logo.png" class="h-14 w-auto object-contain" alt="Spiralync Logo" />
+            <span class="font-display font-extrabold text-4xl text-navy">Spira<span class="text-teal">lync</span></span>
+          </div>
           <h2 class="text-2xl font-display font-bold text-navy">Administrative Portal</h2>
           <p class="text-sm text-mid font-light">Please sign in to manage project data and applications</p>
         </div>

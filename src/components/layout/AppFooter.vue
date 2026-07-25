@@ -4,19 +4,15 @@
       <div class="grid grid-cols-1 md:grid-cols-4 gap-12 sm:gap-16">
         <!-- Column 1 — Brand -->
         <div class="space-y-6 md:col-span-2">
-          <router-link to="/" class="flex items-center gap-3 focus:outline-none">
-            <svg class="h-10 w-auto" viewBox="0 0 500 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <g transform="translate(10, 10)">
-                <!-- Outer Spiral Arc -->
-                <path d="M 68 32 A 25 25 0 1 0 50 75" fill="none" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round" />
-                <!-- Inner Spiral Arc -->
-                <path d="M 50 75 A 15 15 0 0 0 50 45 A 5 5 0 0 0 50 55" fill="none" stroke="#00C896" stroke-width="8" stroke-linecap="round" />
-              </g>
-              <text x="130" y="70" font-family="'Plus Jakarta Sans', sans-serif" font-size="42" font-weight="800" letter-spacing="-0.5">
-                <tspan fill="#FFFFFF">Spira</tspan>
-                <tspan fill="#00C896">lync</tspan>
-              </text>
-            </svg>
+          <router-link to="/" class="flex items-center gap-2 group focus:outline-none">
+            <img 
+              src="@/assets/logo.png" 
+              class="h-9 w-auto object-contain transition-transform duration-300 group-hover:scale-105" 
+              alt="Spiralync Logo" 
+            />
+            <span class="font-display font-extrabold text-2xl tracking-tight text-white group-hover:text-teal! transition-colors">
+              Spira<span class="text-teal">lync</span>
+            </span>
           </router-link>
           <p class="text-slate-300 text-sm max-w-sm font-light leading-relaxed">
             Built to move. Engineered to last.

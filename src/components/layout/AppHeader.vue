@@ -30,35 +30,18 @@
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex items-center justify-between h-16 sm:h-20">
           <!-- Logo -->
-          <router-link to="/" class="flex items-center gap-3 group focus:outline-none">
-            <svg class="h-10 sm:h-12 w-auto" viewBox="0 0 500 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <g transform="translate(10, 10)">
-                <!-- Outer Spiral Arc -->
-                <path
-                  d="M 68 32 A 25 25 0 1 0 50 75"
-                  fill="none"
-                  :stroke="isSolid ? '#0A2540' : '#FFFFFF'"
-                  stroke-width="12"
-                  stroke-linecap="round"
-                  class="transition-colors duration-300"
-                />
-                <!-- Inner Spiral Arc -->
-                <path
-                  d="M 50 75 A 15 15 0 0 0 50 45 A 5 5 0 0 0 50 55"
-                  fill="none"
-                  stroke="#00C896"
-                  stroke-width="8"
-                  stroke-linecap="round"
-                />
-              </g>
-              <text x="130" y="70" font-family="'Plus Jakarta Sans', sans-serif" font-size="42" font-weight="800" letter-spacing="-0.5">
-                <tspan
-                  :fill="isSolid ? '#0A2540' : '#FFFFFF'"
-                  class="transition-colors duration-300 group-hover:fill-teal!"
-                >Spira</tspan>
-                <tspan fill="#00C896">lync</tspan>
-              </text>
-            </svg>
+          <router-link to="/" class="flex items-center gap-2 group focus:outline-none">
+            <img 
+              src="@/assets/logo.png" 
+              class="h-9 sm:h-11 w-auto object-contain transition-transform duration-300 group-hover:scale-105" 
+              alt="Spiralync Logo" 
+            />
+            <span 
+              class="font-display font-extrabold text-2xl sm:text-3xl tracking-tight transition-colors duration-300"
+              :class="[isSolid ? 'text-navy group-hover:text-teal!' : 'text-white group-hover:text-teal!']"
+            >
+              Spira<span class="text-teal">lync</span>
+            </span>
           </router-link>
 
           <!-- Desktop Navigation -->
@@ -154,17 +137,10 @@
           <!-- Close button -->
           <div class="flex items-center justify-between mb-8">
             <!-- Mini Logo -->
-            <svg class="h-8 w-auto" viewBox="0 0 500 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <g transform="translate(10, 10)">
-                <!-- Outer Spiral Arc -->
-                <path d="M 68 32 A 25 25 0 1 0 50 75" fill="none" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round" />
-                <!-- Inner Spiral Arc -->
-                <path d="M 50 75 A 15 15 0 0 0 50 45 A 5 5 0 0 0 50 55" fill="none" stroke="#00C896" stroke-width="8" stroke-linecap="round" />
-              </g>
-              <text x="130" y="70" font-family="'Plus Jakarta Sans', sans-serif" font-size="42" font-weight="800">
-                <tspan fill="#FFFFFF">Spira</tspan>
-              </text>
-            </svg>
+            <div class="flex items-center gap-2">
+              <img src="@/assets/logo.png" class="h-7 w-auto object-contain" alt="Spiralync Logo" />
+              <span class="font-display font-extrabold text-xl text-white">Spira<span class="text-teal">lync</span></span>
+            </div>
             <button
               type="button"
               class="text-white/80 hover:text-white p-2 rounded-lg hover:bg-white/10 cursor-pointer focus:outline-none"
