@@ -213,7 +213,7 @@
             </AppButton>
             
             <div class="flex justify-center gap-6">
-              <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="text-mist/60 hover:text-teal transition-colors" aria-label="GitHub">
+              <a href="https://github.com/SpiralyncHQ" target="_blank" rel="noopener noreferrer" class="text-mist/60 hover:text-teal transition-colors" aria-label="GitHub">
                 <GithubIcon class="w-6 h-6" />
               </a>
               <a href="https://www.linkedin.com/company/spiralync" target="_blank" rel="noopener noreferrer" class="text-mist/60 hover:text-teal transition-colors" aria-label="LinkedIn">
