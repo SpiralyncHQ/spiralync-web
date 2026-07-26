@@ -2,7 +2,7 @@
   <AdminLayout title="Projects">
     <template #header-actions>
       <AppButton
-        variant="teal"
+        variant="electric-blue"
         size="sm"
         @click="openNewProjectModal"
       >
@@ -50,7 +50,7 @@
             v-for="(proj, idx) in getProjectsByCategory(cat.id)"
             :key="proj.id"
             draggable="true"
-            class="bg-white border border-border p-4 rounded-xl shadow-xs flex items-center justify-between gap-4 cursor-grab active:cursor-grabbing hover:border-teal/50 hover:shadow-sm transition-all duration-200"
+            class="bg-white border border-border p-4 rounded-xl shadow-xs flex items-center justify-between gap-4 cursor-grab active:cursor-grabbing hover:border-electric-blue/50 hover:shadow-sm transition-all duration-200"
             @dragstart="onDragStart($event, idx, cat.id)"
             @dragover.prevent="onDragOver"
             @drop="onDrop($event, idx, cat.id)"
@@ -75,7 +75,7 @@
               <!-- Title & Website -->
               <div class="min-w-0">
                 <h4 class="text-sm font-semibold text-navy truncate">{{ proj.title }}</h4>
-                <p v-if="proj.websiteUrl" class="text-xs text-teal truncate max-w-[180px] sm:max-w-xs">
+                <p v-if="proj.websiteUrl" class="text-xs text-electric-blue truncate max-w-[180px] sm:max-w-xs">
                   {{ proj.websiteUrl }}
                 </p>
                 <p v-else class="text-[10px] text-mid">
@@ -88,7 +88,7 @@
             <div class="flex items-center gap-1 flex-shrink-0">
               <button
                 type="button"
-                class="p-1.5 text-charcoal hover:text-teal hover:bg-mist rounded cursor-pointer transition-colors"
+                class="p-1.5 text-charcoal hover:text-electric-blue hover:bg-mist rounded cursor-pointer transition-colors"
                 title="Edit Project"
                 @click="openEditProjectModal(proj)"
               >
@@ -127,7 +127,7 @@
                 type="text"
                 required
                 placeholder="Project title..."
-                class="w-full px-3 py-2 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-teal/30 focus:border-teal"
+                class="w-full px-3 py-2 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-electric-blue/30 focus:border-electric-blue"
               />
             </div>
 
@@ -137,7 +137,7 @@
               <select
                 v-model="form.category"
                 required
-                class="w-full px-3 py-2 border border-border rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-teal/30 focus:border-teal"
+                class="w-full px-3 py-2 border border-border rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-electric-blue/30 focus:border-electric-blue"
               >
                 <option value="">Select category...</option>
                 <option
@@ -152,7 +152,7 @@
                 <button
                   v-if="!showNewCategoryInput"
                   type="button"
-                  class="text-xs text-teal hover:underline cursor-pointer focus:outline-none"
+                  class="text-xs text-electric-blue hover:underline cursor-pointer focus:outline-none"
                   @click="showNewCategoryInput = true"
                 >
                   + Create new category
@@ -162,12 +162,12 @@
                     v-model="newCategoryName"
                     type="text"
                     placeholder="New category..."
-                    class="flex-1 px-2.5 py-1 text-xs border border-border rounded focus:outline-none focus:border-teal"
+                    class="flex-1 px-2.5 py-1 text-xs border border-border rounded focus:outline-none focus:border-electric-blue"
                     @keyup.enter="createInlineCategory"
                   />
                   <button
                     type="button"
-                    class="px-2 py-1 bg-teal text-white text-xs font-semibold rounded hover:bg-navy transition-colors cursor-pointer"
+                    class="px-2 py-1 bg-electric-blue text-white text-xs font-semibold rounded hover:bg-navy transition-colors cursor-pointer"
                     @click="createInlineCategory"
                   >
                     Add
@@ -195,7 +195,7 @@
                 rows="2"
                 maxlength="160"
                 placeholder="Brief summary for project card..."
-                class="w-full px-3 py-2 border border-border rounded-lg focus:outline-none focus:border-teal resize-none"
+                class="w-full px-3 py-2 border border-border rounded-lg focus:outline-none focus:border-electric-blue resize-none"
               ></textarea>
             </div>
 
@@ -207,7 +207,7 @@
                   v-model="form.websiteUrl"
                   type="url"
                   placeholder="Website URL (e.g. https://...)"
-                  class="w-full px-3 py-1.5 text-xs border border-border rounded-lg focus:outline-none focus:border-teal"
+                  class="w-full px-3 py-1.5 text-xs border border-border rounded-lg focus:outline-none focus:border-electric-blue"
                 />
               </div>
               <div>
@@ -215,7 +215,7 @@
                   v-model="form.appStoreUrl"
                   type="url"
                   placeholder="iOS App Store URL"
-                  class="w-full px-3 py-1.5 text-xs border border-border rounded-lg focus:outline-none focus:border-teal"
+                  class="w-full px-3 py-1.5 text-xs border border-border rounded-lg focus:outline-none focus:border-electric-blue"
                 />
               </div>
               <div>
@@ -223,7 +223,7 @@
                   v-model="form.playStoreUrl"
                   type="url"
                   placeholder="Google Play Store URL"
-                  class="w-full px-3 py-1.5 text-xs border border-border rounded-lg focus:outline-none focus:border-teal"
+                  class="w-full px-3 py-1.5 text-xs border border-border rounded-lg focus:outline-none focus:border-electric-blue"
                 />
               </div>
             </div>
@@ -274,7 +274,7 @@
                 <div v-else class="text-center py-4 space-y-1.5">
                   <UploadCloudIcon class="mx-auto w-6 h-6 text-mid" />
                   <p class="text-xs text-charcoal/80">
-                    <span class="text-teal font-semibold">Click to upload</span> or drag image
+                    <span class="text-electric-blue font-semibold">Click to upload</span> or drag image
                   </p>
                   <p class="text-[10px] text-mid">PNG, JPG, or WEBP up to 5MB</p>
                 </div>
@@ -288,7 +288,7 @@
                 v-model.number="form.order"
                 type="number"
                 min="0"
-                class="w-full px-3 py-2 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-teal/30 focus:border-teal"
+                class="w-full px-3 py-2 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-electric-blue/30 focus:border-electric-blue"
               />
               <p class="text-[10px] text-mid pt-1">Determines sort order within the selected category.</p>
             </div>
@@ -312,7 +312,7 @@
           Cancel
         </AppButton>
         <AppButton
-          variant="teal"
+          variant="electric-blue"
           size="sm"
           :loading="saving"
           @click="saveProject"

@@ -3,7 +3,7 @@
     <!-- Announcement Banner -->
     <div
       v-if="announcement && !isBannerDismissed"
-      class="bg-teal text-white text-xs sm:text-sm font-semibold py-3 px-4 flex items-center justify-between z-50 relative border-b border-white/10"
+      class="bg-electric-blue text-white text-xs sm:text-sm font-semibold py-3 px-4 flex items-center justify-between z-50 relative border-b border-white/10"
     >
       <div class="flex-1 text-center font-display tracking-wide">
         {{ announcement }}
@@ -38,9 +38,9 @@
             />
             <span 
               class="font-display font-extrabold text-2xl sm:text-3xl tracking-tight transition-colors duration-300"
-              :class="[isSolid ? 'text-navy group-hover:text-teal!' : 'text-white group-hover:text-teal!']"
+              :class="[isSolid ? 'text-navy group-hover:text-electric-blue!' : 'text-white group-hover:text-electric-blue!']"
             >
-              Spira<span class="text-teal">lync</span>
+              Spira<span class="text-electric-blue">lync</span>
             </span>
           </router-link>
 
@@ -49,47 +49,47 @@
             <a
               href="#about"
               class="nav-link text-sm font-semibold transition-colors relative py-2 cursor-pointer"
-              :class="[isSolid ? 'text-navy hover:text-teal' : 'text-white/80 hover:text-white']"
+              :class="[isSolid ? 'text-navy hover:text-electric-blue' : 'text-white/80 hover:text-white']"
               @click.prevent="handleScrollNav('about')"
             >About</a>
             <a
               href="#projects"
               class="nav-link text-sm font-semibold transition-colors relative py-2 cursor-pointer"
-              :class="[isSolid ? 'text-navy hover:text-teal' : 'text-white/80 hover:text-white']"
+              :class="[isSolid ? 'text-navy hover:text-electric-blue' : 'text-white/80 hover:text-white']"
               @click.prevent="handleScrollNav('projects')"
             >Projects</a>
             <router-link
               to="/blog"
               class="nav-link text-sm font-semibold transition-colors relative py-2"
-              :class="[isSolid ? 'text-navy hover:text-teal' : 'text-white/80 hover:text-white']"
-              active-class="active-route text-teal!"
+              :class="[isSolid ? 'text-navy hover:text-electric-blue' : 'text-white/80 hover:text-white']"
+              active-class="active-route text-electric-blue!"
             >Blog</router-link>
             <router-link
               to="/careers"
               class="nav-link text-sm font-semibold transition-colors relative py-2"
-              :class="[isSolid ? 'text-navy hover:text-teal' : 'text-white/80 hover:text-white']"
-              active-class="active-route text-teal!"
+              :class="[isSolid ? 'text-navy hover:text-electric-blue' : 'text-white/80 hover:text-white']"
+              active-class="active-route text-electric-blue!"
             >Careers</router-link>
             <a
               href="#contact"
               class="nav-link text-sm font-semibold transition-colors relative py-2 cursor-pointer"
-              :class="[isSolid ? 'text-navy hover:text-teal' : 'text-white/80 hover:text-white']"
+              :class="[isSolid ? 'text-navy hover:text-electric-blue' : 'text-white/80 hover:text-white']"
               @click.prevent="handleScrollNav('contact')"
             >Contact</a>
             
             <!-- Theme Toggle Button -->
-            <button
+            <!-- <button
               type="button"
               class="p-2 rounded-lg cursor-pointer focus:outline-none transition-colors mr-2"
               :class="[isSolid ? 'text-navy hover:bg-mist' : 'text-white hover:bg-white/10']"
               @click="toggleTheme"
               :aria-label="isDark ? 'Switch to light theme' : 'Switch to dark theme'"
             >
-              <SunIcon v-if="isDark" class="w-5 h-5 text-teal" />
+              <SunIcon v-if="isDark" class="w-5 h-5 text-electric-blue" />
               <MoonIcon v-else class="w-5 h-5" />
-            </button>
+            </button> -->
             
-            <AppButton variant="teal" size="sm" @click="handleScrollNav('contact')">
+            <AppButton variant="electric-blue" size="sm" @click="handleScrollNav('contact')">
               Get a Quote
             </AppButton>
           </nav>
@@ -104,7 +104,7 @@
               @click="toggleTheme"
               :aria-label="isDark ? 'Switch to light theme' : 'Switch to dark theme'"
             >
-              <SunIcon v-if="isDark" class="w-5 h-5 text-teal" />
+              <SunIcon v-if="isDark" class="w-5 h-5 text-electric-blue" />
               <MoonIcon v-else class="w-5 h-5" />
             </button>
             <button
@@ -139,7 +139,7 @@
             <!-- Mini Logo -->
             <div class="flex items-center gap-2">
               <img src="@/assets/logo.png" class="h-7 w-auto object-contain" alt="Spiralync Logo" />
-              <span class="font-display font-extrabold text-xl text-white">Spira<span class="text-teal">lync</span></span>
+              <span class="font-display font-extrabold text-xl text-white">Spira<span class="text-electric-blue">lync</span></span>
             </div>
             <button
               type="button"
@@ -166,13 +166,13 @@
             <router-link
               to="/blog"
               class="mobile-nav-link text-2xl font-display font-bold text-white py-2"
-              active-class="mobile-active text-teal border-l-4 border-teal pl-3"
+              active-class="mobile-active text-electric-blue border-l-4 border-electric-blue pl-3"
               @click="closeMobileMenu"
             >Blog</router-link>
             <router-link
               to="/careers"
               class="mobile-nav-link text-2xl font-display font-bold text-white py-2"
-              active-class="mobile-active text-teal border-l-4 border-teal pl-3"
+              active-class="mobile-active text-electric-blue border-l-4 border-electric-blue pl-3"
               @click="closeMobileMenu"
             >Careers</router-link>
             <a
@@ -184,15 +184,15 @@
 
           <!-- Action and Socials at Bottom -->
           <div class="pt-6 border-t border-slate/50 space-y-6">
-            <AppButton variant="teal" size="md" class="w-full" @click="handleScrollNav('contact')">
+            <AppButton variant="electric-blue" size="md" class="w-full" @click="handleScrollNav('contact')">
               Get a Quote
             </AppButton>
             
             <div class="flex justify-center gap-6">
-              <a href="https://github.com/SpiralyncHQ" target="_blank" rel="noopener noreferrer" class="text-mist/60 hover:text-teal transition-colors" aria-label="GitHub">
+              <a href="https://github.com/SpiralyncHQ" target="_blank" rel="noopener noreferrer" class="text-mist/60 hover:text-electric-blue transition-colors" aria-label="GitHub">
                 <GithubIcon class="w-6 h-6" />
               </a>
-              <a href="https://www.linkedin.com/company/spiralync" target="_blank" rel="noopener noreferrer" class="text-mist/60 hover:text-teal transition-colors" aria-label="LinkedIn">
+              <a href="https://www.linkedin.com/company/spiralync" target="_blank" rel="noopener noreferrer" class="text-mist/60 hover:text-electric-blue transition-colors" aria-label="LinkedIn">
                 <LinkedinIcon class="w-6 h-6" />
               </a>
             </div>
@@ -313,7 +313,7 @@ onUnmounted(() => {
   left: 0;
   width: 100%;
   height: 2px;
-  background-color: var(--color-teal);
+  background-color: var(--color-electric-blue);
   border-radius: 1px;
   transform: scaleX(0);
   transform-origin: left;

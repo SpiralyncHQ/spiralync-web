@@ -109,7 +109,7 @@ onMounted(() => {
 <style scoped>
 /* Background Base Styles */
 .splash-bg {
-  background-color: #0A2540; /* Start in brand Navy for the video overlay */
+  background-color: #020817; /* Start in brand Midnight */
   transition: opacity 0.40s ease-out;
 }
 

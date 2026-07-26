@@ -1,7 +1,7 @@
 <template>
   <AdminLayout title="Reviews & Testimonials">
     <template #header-actions>
-      <AppButton variant="teal" size="sm" @click="openAddModal">
+      <AppButton variant="electric-blue" size="sm" @click="openAddModal">
         <PlusIcon class="w-4 h-4 mr-1.5" />
         New Review
       </AppButton>
@@ -55,7 +55,7 @@
                   />
                   <div
                     v-else
-                    class="w-10 h-10 rounded-full bg-teal/10 text-teal flex items-center justify-center font-bold text-xs border border-teal/20"
+                    class="w-10 h-10 rounded-full bg-electric-blue/10 text-electric-blue flex items-center justify-center font-bold text-xs border border-electric-blue/20"
                   >
                     {{ getInitials(item.clientName) }}
                   </div>
@@ -74,7 +74,7 @@
 
                 <!-- Rating -->
                 <td class="px-6 py-4">
-                  <div class="flex gap-0.5 text-teal text-sm">
+                  <div class="flex gap-0.5 text-electric-blue text-sm">
                     <span v-for="i in 5" :key="i">
                       {{ i <= item.rating ? '★' : '☆' }}
                     </span>
@@ -91,7 +91,7 @@
                   <div class="flex items-center justify-end gap-2">
                     <button
                       type="button"
-                      class="p-1 text-charcoal hover:text-teal hover:bg-mist rounded cursor-pointer transition-colors"
+                      class="p-1 text-charcoal hover:text-electric-blue hover:bg-mist rounded cursor-pointer transition-colors"
                       title="Edit Review"
                       @click="openEditModal(item)"
                     >
@@ -129,7 +129,7 @@
               type="text"
               required
               placeholder="e.g. Sarah Jenkins"
-              class="w-full px-3 py-2 text-xs border border-border rounded-lg focus:outline-none focus:border-teal bg-mist/20"
+              class="w-full px-3 py-2 text-xs border border-border rounded-lg focus:outline-none focus:border-electric-blue bg-mist/20"
             />
           </div>
           <div>
@@ -137,7 +137,7 @@
             <select
               v-model.number="form.rating"
               required
-              class="w-full px-3 py-2 text-xs border border-border rounded-lg focus:outline-none focus:border-teal bg-mist/20 cursor-pointer"
+              class="w-full px-3 py-2 text-xs border border-border rounded-lg focus:outline-none focus:border-electric-blue bg-mist/20 cursor-pointer"
             >
               <option :value="5">5 Stars</option>
               <option :value="4">4 Stars</option>
@@ -156,7 +156,7 @@
               type="text"
               required
               placeholder="e.g. CTO"
-              class="w-full px-3 py-2 text-xs border border-border rounded-lg focus:outline-none focus:border-teal bg-mist/20"
+              class="w-full px-3 py-2 text-xs border border-border rounded-lg focus:outline-none focus:border-electric-blue bg-mist/20"
             />
           </div>
           <div>
@@ -166,7 +166,7 @@
               type="text"
               required
               placeholder="e.g. Reisty Systems"
-              class="w-full px-3 py-2 text-xs border border-border rounded-lg focus:outline-none focus:border-teal bg-mist/20"
+              class="w-full px-3 py-2 text-xs border border-border rounded-lg focus:outline-none focus:border-electric-blue bg-mist/20"
             />
           </div>
         </div>
@@ -211,7 +211,7 @@
             v-model="form.clientPhotoUrl"
             type="text"
             placeholder="https://images.unsplash.com/..."
-            class="w-full px-3 py-2 text-xs border border-border rounded-lg focus:outline-none focus:border-teal bg-mist/20 mt-2 font-mono"
+            class="w-full px-3 py-2 text-xs border border-border rounded-lg focus:outline-none focus:border-electric-blue bg-mist/20 mt-2 font-mono"
           />
         </div>
 
@@ -223,7 +223,7 @@
             required
             rows="4"
             placeholder="Enter testimonial review content..."
-            class="w-full px-3 py-2 text-xs border border-border rounded-lg focus:outline-none focus:border-teal bg-mist/20"
+            class="w-full px-3 py-2 text-xs border border-border rounded-lg focus:outline-none focus:border-electric-blue bg-mist/20"
           ></textarea>
         </div>
       </form>

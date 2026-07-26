@@ -5,7 +5,7 @@
         
         <!-- Column 1: Contact Info (3/12 width) -->
         <div class="lg:col-span-3 space-y-6 text-left" data-reveal>
-          <span class="block font-body font-semibold text-teal text-xs tracking-wider uppercase">
+          <span class="block font-body font-semibold text-electric-blue text-xs tracking-wider uppercase">
             Contact
           </span>
           <h2 class="font-display font-extrabold text-navy text-3xl sm:text-4xl leading-tight">
@@ -28,7 +28,7 @@
                 href="https://maps.google.com/?q=71-75+Shelton+Street+Covent+Garden+London+WC2H+9JQ"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-block text-teal hover:underline text-xs font-semibold mt-1"
+                class="inline-block text-electric-blue hover:underline text-xs font-semibold mt-1"
               >
                 View on Google Maps &rarr;
               </a>
@@ -36,14 +36,14 @@
 
             <div>
               <h4 class="font-bold text-navy text-xs uppercase tracking-wide mb-1">Email</h4>
-              <a href="mailto:info@spiralync.com" class="font-light text-teal hover:underline">
+              <a href="mailto:info@spiralync.com" class="font-light text-electric-blue hover:underline">
                 info@spiralync.com
               </a>
             </div>
 
             <div>
               <h4 class="font-bold text-navy text-xs uppercase tracking-wide mb-1">Phone</h4>
-              <a href="tel:+441171234567" class="font-light text-teal hover:underline">
+              <a href="tel:+441171234567" class="font-light text-electric-blue hover:underline">
                 +44 117 123 4567
               </a>
             </div>
@@ -54,14 +54,14 @@
         <div class="lg:col-span-5" data-reveal data-reveal-delay="0.1">
           <AppCard class="border border-border p-6 sm:p-8 rounded-card text-left">
             <div v-if="isSuccess" class="py-8 flex flex-col items-center justify-center text-center space-y-4">
-              <div class="w-16 h-16 bg-teal/15 rounded-full flex items-center justify-center text-teal border border-teal/20">
+              <div class="w-16 h-16 bg-electric-blue/15 rounded-full flex items-center justify-center text-electric-blue border border-electric-blue/20">
                 <CheckIcon class="w-8 h-8" />
               </div>
               <h3 class="font-display font-bold text-navy text-2xl">Message Sent!</h3>
               <p class="font-body text-mid text-sm max-w-xs font-light leading-relaxed">
                 Thanks for reaching out! We have logged your enquiry and will follow up shortly.
               </p>
-              <AppButton variant="teal" size="sm" @click="resetForm">
+              <AppButton variant="electric-blue" size="sm" @click="resetForm">
                 Send Another Message
               </AppButton>
             </div>
@@ -72,7 +72,7 @@
                 <input
                   v-model="form.name"
                   type="text"
-                  class="w-full px-4 py-2 border border-border rounded-lg focus:outline-hidden focus:border-teal focus:ring-1 focus:ring-teal bg-mist/20"
+                  class="w-full px-4 py-2 border border-border rounded-lg focus:outline-hidden focus:border-electric-blue focus:ring-1 focus:ring-electric-blue bg-mist/20"
                   placeholder="James Carter"
                 />
                 <span v-if="errors.name" class="block text-red-500 text-xs mt-1">{{ errors.name }}</span>
@@ -83,7 +83,7 @@
                 <input
                   v-model="form.email"
                   type="email"
-                  class="w-full px-4 py-2 border border-border rounded-lg focus:outline-hidden focus:border-teal focus:ring-1 focus:ring-teal bg-mist/20"
+                  class="w-full px-4 py-2 border border-border rounded-lg focus:outline-hidden focus:border-electric-blue focus:ring-1 focus:ring-electric-blue bg-mist/20"
                   placeholder="james@company.com"
                 />
                 <span v-if="errors.email" class="block text-red-500 text-xs mt-1">{{ errors.email }}</span>
@@ -94,7 +94,7 @@
                 <input
                   v-model="form.subject"
                   type="text"
-                  class="w-full px-4 py-2 border border-border rounded-lg focus:outline-hidden focus:border-teal focus:ring-1 focus:ring-teal bg-mist/20"
+                  class="w-full px-4 py-2 border border-border rounded-lg focus:outline-hidden focus:border-electric-blue focus:ring-1 focus:ring-electric-blue bg-mist/20"
                   placeholder="Query regarding Flutter app expansion"
                 />
                 <span v-if="errors.subject" class="block text-red-500 text-xs mt-1">{{ errors.subject }}</span>
@@ -105,7 +105,7 @@
                 <textarea
                   v-model="form.message"
                   rows="5"
-                  class="w-full px-4 py-2 border border-border rounded-lg focus:outline-hidden focus:border-teal focus:ring-1 focus:ring-teal bg-mist/20 resize-none"
+                  class="w-full px-4 py-2 border border-border rounded-lg focus:outline-hidden focus:border-electric-blue focus:ring-1 focus:ring-electric-blue bg-mist/20 resize-none"
                   placeholder="Describe your enquiry details..."
                 ></textarea>
                 <span v-if="errors.message" class="block text-red-500 text-xs mt-1">{{ errors.message }}</span>

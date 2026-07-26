@@ -35,7 +35,7 @@
                   {{ adm.email }}
                   <span
                     v-if="adm.email === authStore.user?.email"
-                    class="ml-2 text-[10px] bg-teal/20 text-navy font-bold px-1.5 py-0.5 rounded-sm"
+                    class="ml-2 text-[10px] bg-electric-blue/20 text-navy font-bold px-1.5 py-0.5 rounded-sm"
                   >
                     You
                   </span>
@@ -69,7 +69,7 @@
                     <button
                       v-if="adm.email !== authStore.user?.email"
                       type="button"
-                      class="text-xs font-bold text-teal hover:underline cursor-pointer"
+                      class="text-xs font-bold text-electric-blue hover:underline cursor-pointer"
                       @click="toggleRole(adm)"
                     >
                       Make {{ adm.role === 'super_admin' ? 'Admin' : 'Super Admin' }}
@@ -117,7 +117,7 @@
             v-model="newEmail"
             type="email"
             placeholder="colleague@spiralync.com"
-            class="w-full px-3 py-2 text-sm border border-border rounded-lg focus:outline-none focus:border-teal bg-mist/20"
+            class="w-full px-3 py-2 text-sm border border-border rounded-lg focus:outline-none focus:border-electric-blue bg-mist/20"
             required
           />
         </div>
@@ -130,7 +130,7 @@
             v-model="newPassword"
             type="password"
             placeholder="••••••••"
-            class="w-full px-3 py-2 text-sm border border-border rounded-lg focus:outline-none focus:border-teal bg-mist/20"
+            class="w-full px-3 py-2 text-sm border border-border rounded-lg focus:outline-none focus:border-electric-blue bg-mist/20"
             required
             minlength="8"
           />
@@ -143,7 +143,7 @@
           </label>
           <select
             v-model="newRole"
-            class="w-full px-3 py-2 text-xs border border-border rounded-lg focus:outline-none focus:border-teal bg-mist/20 cursor-pointer"
+            class="w-full px-3 py-2 text-xs border border-border rounded-lg focus:outline-none focus:border-electric-blue bg-mist/20 cursor-pointer"
           >
             <option value="admin">Admin (Content Manager)</option>
             <option value="super_admin">Super Admin (Full Audit & User Rights)</option>
@@ -188,7 +188,7 @@
         <AppButton
           variant="primary"
           size="sm"
-          :class="[isDangerAction ? 'bg-red-500 hover:bg-red-600 border-0 text-white' : 'bg-teal hover:bg-navy text-navy hover:text-white border-0']"
+          :class="[isDangerAction ? 'bg-red-500 hover:bg-red-600 border-0 text-white' : 'bg-electric-blue hover:bg-navy text-navy hover:text-white border-0']"
           :loading="confirming"
           @click="executeConfirmedAction"
         >

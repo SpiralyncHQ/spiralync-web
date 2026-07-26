@@ -8,7 +8,7 @@
       <button
         type="button"
         class="p-2 rounded-md hover:bg-white hover:shadow-xs text-charcoal/80 hover:text-navy cursor-pointer focus:outline-none transition-all duration-200"
-        :class="{ 'bg-white text-teal! shadow-xs': editor.isActive('bold') }"
+        :class="{ 'bg-white text-electric-blue! shadow-xs': editor.isActive('bold') }"
         title="Bold"
         @click="editor.chain().focus().toggleBold().run()"
       >
@@ -18,7 +18,7 @@
       <button
         type="button"
         class="p-2 rounded-md hover:bg-white hover:shadow-xs text-charcoal/80 hover:text-navy cursor-pointer focus:outline-none transition-all duration-200"
-        :class="{ 'bg-white text-teal! shadow-xs': editor.isActive('italic') }"
+        :class="{ 'bg-white text-electric-blue! shadow-xs': editor.isActive('italic') }"
         title="Italic"
         @click="editor.chain().focus().toggleItalic().run()"
       >
@@ -28,7 +28,7 @@
       <button
         type="button"
         class="p-2 rounded-md hover:bg-white hover:shadow-xs text-charcoal/80 hover:text-navy cursor-pointer focus:outline-none transition-all duration-200"
-        :class="{ 'bg-white text-teal! shadow-xs': editor.isActive('strike') }"
+        :class="{ 'bg-white text-electric-blue! shadow-xs': editor.isActive('strike') }"
         title="Strike"
         @click="editor.chain().focus().toggleStrike().run()"
       >
@@ -41,7 +41,7 @@
       <button
         type="button"
         class="p-2 rounded-md hover:bg-white hover:shadow-xs text-charcoal/80 hover:text-navy cursor-pointer focus:outline-none transition-all duration-200"
-        :class="{ 'bg-white text-teal! shadow-xs': editor.isActive('heading', { level: 2 }) }"
+        :class="{ 'bg-white text-electric-blue! shadow-xs': editor.isActive('heading', { level: 2 }) }"
         title="Heading 2"
         v-if="toolbarMode === 'full'"
         @click="editor.chain().focus().toggleHeading({ level: 2 }).run()"
@@ -52,7 +52,7 @@
       <button
         type="button"
         class="p-2 rounded-md hover:bg-white hover:shadow-xs text-charcoal/80 hover:text-navy cursor-pointer focus:outline-none transition-all duration-200"
-        :class="{ 'bg-white text-teal! shadow-xs': editor.isActive('heading', { level: 3 }) }"
+        :class="{ 'bg-white text-electric-blue! shadow-xs': editor.isActive('heading', { level: 3 }) }"
         title="Heading 3"
         @click="editor.chain().focus().toggleHeading({ level: 3 }).run()"
       >
@@ -65,7 +65,7 @@
       <button
         type="button"
         class="p-2 rounded-md hover:bg-white hover:shadow-xs text-charcoal/80 hover:text-navy cursor-pointer focus:outline-none transition-all duration-200"
-        :class="{ 'bg-white text-teal! shadow-xs': editor.isActive('bulletList') }"
+        :class="{ 'bg-white text-electric-blue! shadow-xs': editor.isActive('bulletList') }"
         title="Bullet List"
         @click="editor.chain().focus().toggleBulletList().run()"
       >
@@ -75,7 +75,7 @@
       <button
         type="button"
         class="p-2 rounded-md hover:bg-white hover:shadow-xs text-charcoal/80 hover:text-navy cursor-pointer focus:outline-none transition-all duration-200"
-        :class="{ 'bg-white text-teal! shadow-xs': editor.isActive('orderedList') }"
+        :class="{ 'bg-white text-electric-blue! shadow-xs': editor.isActive('orderedList') }"
         title="Ordered List"
         @click="editor.chain().focus().toggleOrderedList().run()"
       >
@@ -87,7 +87,7 @@
         <button
           type="button"
           class="p-2 rounded-md hover:bg-white hover:shadow-xs text-charcoal/80 hover:text-navy cursor-pointer focus:outline-none transition-all duration-200"
-          :class="{ 'bg-white text-teal! shadow-xs': editor.isActive('blockquote') }"
+          :class="{ 'bg-white text-electric-blue! shadow-xs': editor.isActive('blockquote') }"
           title="Blockquote"
           @click="editor.chain().focus().toggleBlockquote().run()"
         >
@@ -97,7 +97,7 @@
         <button
           type="button"
           class="p-2 rounded-md hover:bg-white hover:shadow-xs text-charcoal/80 hover:text-navy cursor-pointer focus:outline-none transition-all duration-200"
-          :class="{ 'bg-white text-teal! shadow-xs': editor.isActive('code') }"
+          :class="{ 'bg-white text-electric-blue! shadow-xs': editor.isActive('code') }"
           title="Code"
           @click="editor.chain().focus().toggleCode().run()"
         >
@@ -107,7 +107,7 @@
         <button
           type="button"
           class="p-2 rounded-md hover:bg-white hover:shadow-xs text-charcoal/80 hover:text-navy cursor-pointer focus:outline-none transition-all duration-200"
-          :class="{ 'bg-white text-teal! shadow-xs': editor.isActive('codeBlock') }"
+          :class="{ 'bg-white text-electric-blue! shadow-xs': editor.isActive('codeBlock') }"
           title="Code Block"
           @click="editor.chain().focus().toggleCodeBlock().run()"
         >
@@ -121,7 +121,7 @@
       <button
         type="button"
         class="p-2 rounded-md hover:bg-white hover:shadow-xs text-charcoal/80 hover:text-navy cursor-pointer focus:outline-none transition-all duration-200"
-        :class="{ 'bg-white text-teal! shadow-xs': editor.isActive('link') }"
+        :class="{ 'bg-white text-electric-blue! shadow-xs': editor.isActive('link') }"
         title="Insert Link"
         @click="setLink"
       >
@@ -236,7 +236,7 @@ const editor = useEditor({
     Link.configure({
       openOnClick: false,
       HTMLAttributes: {
-        class: 'text-teal underline cursor-pointer font-semibold'
+        class: 'text-electric-blue underline cursor-pointer font-semibold'
       }
     }),
     Image.configure({
@@ -300,7 +300,7 @@ function insertImage() {
   font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: 1.5rem;
   font-weight: 700;
-  color: #0a2540;
+  color: var(--color-navy);
   margin-top: 1.5rem;
   margin-bottom: 0.75rem;
 }
@@ -308,7 +308,7 @@ function insertImage() {
   font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: 1.25rem;
   font-weight: 700;
-  color: #0a2540;
+  color: var(--color-navy);
   margin-top: 1.25rem;
   margin-bottom: 0.5rem;
 }
@@ -327,10 +327,10 @@ function insertImage() {
   margin-bottom: 1rem;
 }
 .blog-prose blockquote {
-  border-left: 4px solid #00c896;
+  border-left: 4px solid var(--color-electric-blue);
   padding-left: 1rem;
   font-style: italic;
-  color: #1a1a2e;
+  color: var(--color-charcoal);
   margin: 1rem 0;
 }
 .blog-prose code {
@@ -342,7 +342,7 @@ function insertImage() {
   color: #d63384;
 }
 .blog-prose pre {
-  background-color: #0a2540;
+  background-color: var(--color-navy);
   color: #f7f9fc;
   padding: 1rem;
   border-radius: 8px;

@@ -12,7 +12,7 @@
               v-model="searchText"
               type="text"
               placeholder="Search by admin email..."
-              class="w-full pl-9 pr-4 py-2 text-xs border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-teal/30 focus:border-teal bg-mist/20"
+              class="w-full pl-9 pr-4 py-2 text-xs border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-electric-blue/30 focus:border-electric-blue bg-mist/20"
               @input="currentPage = 1"
             />
           </div>
@@ -21,7 +21,7 @@
           <div>
             <select
               v-model="selectedAction"
-              class="w-full px-3 py-2 text-xs border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-teal/30 focus:border-teal bg-mist/20 cursor-pointer"
+              class="w-full px-3 py-2 text-xs border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-electric-blue/30 focus:border-electric-blue bg-mist/20 cursor-pointer"
               @change="currentPage = 1"
             >
               <option value="all">All Actions</option>
@@ -38,7 +38,7 @@
           <div>
             <select
               v-model="selectedEntity"
-              class="w-full px-3 py-2 text-xs border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-teal/30 focus:border-teal bg-mist/20 cursor-pointer"
+              class="w-full px-3 py-2 text-xs border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-electric-blue/30 focus:border-electric-blue bg-mist/20 cursor-pointer"
               @change="currentPage = 1"
             >
               <option value="all">All Sections</option>
@@ -242,7 +242,7 @@ function getActionBadgeClass(action: string) {
     case 'delete':
       return 'bg-red-50 text-red-700 border-red-200'
     case 'publish':
-      return 'bg-teal/10 text-teal border-teal/20'
+      return 'bg-electric-blue/10 text-electric-blue border-electric-blue/20'
     case 'archive':
       return 'bg-yellow-50 text-yellow-700 border-yellow-200'
     case 'login':

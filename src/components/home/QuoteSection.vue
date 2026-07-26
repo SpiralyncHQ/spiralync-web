@@ -5,11 +5,11 @@
         
         <!-- Left: Copy -->
         <div class="lg:col-span-5 space-y-6 text-left" data-reveal>
-          <span class="block font-body font-semibold text-teal text-xs tracking-wider uppercase">
+          <span class="block font-body font-semibold text-electric-blue text-xs tracking-wider uppercase">
             Start a Project
           </span>
           <h2 class="font-display font-extrabold text-white text-3xl sm:text-4xl md:text-5xl leading-tight">
-            Start a project <span class="text-teal">with us.</span>
+            Start a project <span class="text-electric-blue">with us.</span>
           </h2>
           <p class="font-body font-normal text-slate-300 text-sm sm:text-base leading-relaxed font-light">
             Tell us what you're building. We'll review your details and get back to you within one business day with a response.
@@ -17,15 +17,15 @@
           
           <ul class="space-y-4 pt-6 font-body text-sm sm:text-base font-medium">
             <li class="flex items-center gap-3">
-              <span class="text-teal font-bold">&rarr;</span>
+              <span class="text-electric-blue font-bold">&rarr;</span>
               <span>No obligation project estimates</span>
             </li>
             <li class="flex items-center gap-3">
-              <span class="text-teal font-bold">&rarr;</span>
+              <span class="text-electric-blue font-bold">&rarr;</span>
               <span>Senior engineer oversight on every project</span>
             </li>
             <li class="flex items-center gap-3">
-              <span class="text-teal font-bold">&rarr;</span>
+              <span class="text-electric-blue font-bold">&rarr;</span>
               <span>Flexible fixed-price or time &amp; materials pricing</span>
             </li>
           </ul>
@@ -37,14 +37,14 @@
             
             <!-- Success Message Overlay -->
             <div v-if="isSuccess" class="py-12 flex flex-col items-center justify-center text-center space-y-4">
-              <div class="w-16 h-16 bg-teal/15 rounded-full flex items-center justify-center text-teal border border-teal/20">
+              <div class="w-16 h-16 bg-electric-blue/15 rounded-full flex items-center justify-center text-electric-blue border border-electric-blue/20">
                 <CheckIcon class="w-8 h-8" />
               </div>
               <h3 class="font-display font-bold text-white text-2xl">Request Received!</h3>
               <p class="font-body text-black text-sm max-w-sm font-light  leading-relaxed">
                 Thanks! We have logged your request. We'll be in touch within one business day.
               </p>
-              <AppButton variant="teal" size="sm" @click="resetForm">
+              <AppButton variant="electric-blue" size="sm" @click="resetForm">
                 Submit Another Request
               </AppButton>
             </div>
@@ -54,22 +54,22 @@
               <!-- Name & Email Row -->
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div>
-                  <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Full Name *</label>
+                  <label class="block text-xs font-semibold text-charcoal uppercase tracking-wider mb-2">Full Name *</label>
                   <input
                     v-model="form.name"
                     type="text"
-                    class="w-full px-4 py-2.5 border border-slate/50 rounded-lg focus:outline-hidden focus:border-teal focus:ring-1 focus:ring-teal bg-white/5 text-navy"
+                    class="w-full px-4 py-2.5 border border-slate/50 rounded-lg focus:outline-hidden focus:border-electric-blue focus:ring-1 focus:ring-electric-blue bg-white/5 text-navy"
                     placeholder="Sarah Jenkins"
                   />
                   <span v-if="errors.name" class="block text-red-400 text-xs mt-1">{{ errors.name }}</span>
                 </div>
                 
                 <div>
-                  <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Email Address *</label>
+                  <label class="block text-xs font-semibold text-charcoal uppercase tracking-wider mb-2">Email Address *</label>
                   <input
                     v-model="form.email"
                     type="email"
-                    class="w-full px-4 py-2.5 border border-slate/50 rounded-lg focus:outline-hidden focus:border-teal focus:ring-1 focus:ring-teal bg-white/5 text-navy"
+                    class="w-full px-4 py-2.5 border border-slate/50 rounded-lg focus:outline-hidden focus:border-electric-blue focus:ring-1 focus:ring-electric-blue bg-white/5 text-navy"
                     placeholder="sarah@company.com"
                   />
                   <span v-if="errors.email" class="block text-red-400 text-xs mt-1">{{ errors.email }}</span>
@@ -78,11 +78,11 @@
 
               <!-- Company / Organisation -->
               <div>
-                <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Company / Organisation (Optional)</label>
+                <label class="block text-xs font-semibold text-charcoal uppercase tracking-wider mb-2">Company / Organisation (Optional)</label>
                 <input
                   v-model="form.company"
                   type="text"
-                  class="w-full px-4 py-2.5 border border-slate/50 rounded-lg focus:outline-hidden focus:border-teal focus:ring-1 focus:ring-teal bg-white/5 text-navy"
+                  class="w-full px-4 py-2.5 border border-slate/50 rounded-lg focus:outline-hidden focus:border-electric-blue focus:ring-1 focus:ring-electric-blue bg-white/5 text-navy"
                   placeholder="Company / Organisation (Optional)"
                 />
               </div>
@@ -90,10 +90,10 @@
               <!-- Select Dropdowns -->
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
                 <div>
-                  <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Project Type *</label>
+                  <label class="block text-xs font-semibold text-charcoal uppercase tracking-wider mb-2">Project Type *</label>
                   <select
                     v-model="form.projectType"
-                    class="w-full px-4 py-2.5 border border-slate/50 rounded-lg focus:outline-hidden focus:border-teal focus:ring-1 focus:ring-teal bg-slate text-white"
+                    class="w-full px-4 py-2.5 border border-slate/50 rounded-lg focus:outline-hidden focus:border-electric-blue focus:ring-1 focus:ring-electric-blue bg-slate text-charcoal"
                   >
                     <option value="" disabled>Select...</option>
                     <option value="Mobile App">Mobile App</option>
@@ -105,10 +105,10 @@
                 </div>
 
                 <div>
-                  <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Budget Range *</label>
+                  <label class="block text-xs font-semibold text-charcoal uppercase tracking-wider mb-2">Budget Range *</label>
                   <select
                     v-model="form.budget"
-                    class="w-full px-4 py-2.5 border border-slate/50 rounded-lg focus:outline-hidden focus:border-teal focus:ring-1 focus:ring-teal bg-slate text-white"
+                    class="w-full px-4 py-2.5 border border-slate/50 rounded-lg focus:outline-hidden focus:border-electric-blue focus:ring-1 focus:ring-electric-blue bg-slate text-charcoal"
                   >
                     <option value="" disabled>Select...</option>
                     <option value="Under £5k">Under &pound;5k</option>
@@ -121,10 +121,10 @@
                 </div>
 
                 <div>
-                  <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Ideal Timeline *</label>
+                  <label class="block text-xs font-semibold text-charcoal uppercase tracking-wider mb-2">Ideal Timeline *</label>
                   <select
                     v-model="form.timeline"
-                    class="w-full px-4 py-2.5 border border-slate/50 rounded-lg focus:outline-hidden focus:border-teal focus:ring-1 focus:ring-teal bg-slate text-white"
+                    class="w-full px-4 py-2.5 border border-slate/50 rounded-lg focus:outline-hidden focus:border-electric-blue focus:ring-1 focus:ring-electric-blue bg-slate text-charcoal"
                   >
                     <option value="" disabled>Select...</option>
                     <option value="ASAP">ASAP</option>
@@ -139,11 +139,11 @@
 
               <!-- Brief / Description -->
               <div>
-                <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Brief Description *</label>
+                <label class="block text-xs font-semibold text-charcoal uppercase tracking-wider mb-2">Brief Description *</label>
                 <textarea
                   v-model="form.brief"
                   rows="4"
-                  class="w-full px-4 py-2.5 border border-slate/50 rounded-lg focus:outline-hidden focus:border-teal focus:ring-1 focus:ring-teal bg-white/5 text-navy resize-none"
+                  class="w-full px-4 py-2.5 border border-slate/50 rounded-lg focus:outline-hidden focus:border-electric-blue focus:ring-1 focus:ring-electric-blue bg-white/5 text-navy resize-none"
                   placeholder="Describe what you're building in a few sentences..."
                 ></textarea>
                 <span v-if="errors.brief" class="block text-red-400 text-xs mt-1">{{ errors.brief }}</span>
@@ -157,7 +157,7 @@
               <!-- Submit -->
               <div class="pt-3">
                 <AppButton
-                  variant="teal"
+                  variant="electric-blue"
                   type="submit"
                   class="w-full py-3!"
                   :loading="sending"

@@ -23,7 +23,7 @@
           :class="{ 'fade-in': showWordmark, 'reduced-motion-instant': reducedMotion }"
         >
           <span class="text-3xl sm:text-4xl font-display font-extrabold text-white">Spira</span>
-          <span class="text-3xl sm:text-4xl font-display font-extrabold text-teal">lync</span>
+          <span class="text-3xl sm:text-4xl font-display font-extrabold text-electric-blue">lync</span>
         </div>
       </div>
 
@@ -152,7 +152,7 @@ onMounted(() => {
 }
 
 .splash-bg.navy-active {
-  background-color: #0A2540;
+  background-color: #020817;
 }
 
 /* Splash Fade Out */

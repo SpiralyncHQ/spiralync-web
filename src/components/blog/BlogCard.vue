@@ -5,7 +5,7 @@
   >
     <AppCard
       hoverable
-      class="flex flex-col h-full overflow-hidden border-t-2! hover:border-t-teal! border-t-transparent transition-all duration-300"
+      class="flex flex-col h-full overflow-hidden border-t-2! hover:border-t-electric-blue! border-t-transparent transition-all duration-300"
     >
       <!-- Featured Image / Fallback -->
       <div class="relative overflow-hidden aspect-video w-full bg-navy flex items-center justify-center">
@@ -20,13 +20,13 @@
           <!-- Geometric background lines -->
           <div class="absolute inset-0 opacity-5 repeating-lines"></div>
           
-          <div class="w-16 h-16 rounded-full border-2 border-teal/20 flex items-center justify-center text-teal font-display font-black text-3xl shadow-lg relative z-10">
+          <div class="w-16 h-16 rounded-full border-2 border-electric-blue/20 flex items-center justify-center text-electric-blue font-display font-black text-3xl shadow-lg relative z-10">
             C
           </div>
         </div>
         
         <!-- Category tag on image top left -->
-        <span class="absolute top-4 left-4 bg-teal text-white text-[10px] font-semibold tracking-wider uppercase px-2.5 py-1 rounded-full shadow-xs z-20">
+        <span class="absolute top-4 left-4 bg-electric-blue text-white text-[10px] font-semibold tracking-wider uppercase px-2.5 py-1 rounded-full shadow-xs z-20">
           {{ post.category }}
         </span>
       </div>
@@ -37,13 +37,13 @@
           <!-- Meta row (category + read time) -->
           <div class="flex items-center gap-3 text-xs text-mid">
             <span class="flex items-center gap-1">
-              <ClockIcon class="w-3.5 h-3.5 text-teal" />
+              <ClockIcon class="w-3.5 h-3.5 text-electric-blue" />
               {{ post.readTimeMinutes }} min read
             </span>
           </div>
 
           <!-- Title -->
-          <h3 class="font-display font-bold text-navy text-base sm:text-lg group-hover:text-teal transition-colors duration-250 line-clamp-2 leading-snug">
+          <h3 class="font-display font-bold text-navy text-base sm:text-lg group-hover:text-electric-blue transition-colors duration-250 line-clamp-2 leading-snug">
             {{ post.title }}
           </h3>
 
@@ -57,7 +57,7 @@
         <div class="pt-4 border-t border-border mt-6 flex items-center justify-between text-xs text-mid">
           <div class="flex items-center gap-2">
             <!-- Author initials circular badge -->
-            <div class="w-7 h-7 rounded-full bg-teal/10 text-teal flex items-center justify-center font-display font-bold text-[10px] border border-teal/20">
+            <div class="w-7 h-7 rounded-full bg-electric-blue/10 text-electric-blue flex items-center justify-center font-display font-bold text-[10px] border border-electric-blue/20">
               {{ getInitials(post.author) }}
             </div>
             <span class="font-medium text-navy">{{ post.author }}</span>

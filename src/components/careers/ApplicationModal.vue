@@ -8,14 +8,14 @@
     <div class="font-body text-left">
       <!-- Success View -->
       <div v-if="isSuccess" class="py-12 flex flex-col items-center justify-center text-center space-y-4">
-        <div class="w-16 h-16 bg-teal/15 rounded-full flex items-center justify-center text-teal border border-teal/20">
+        <div class="w-16 h-16 bg-electric-blue/15 rounded-full flex items-center justify-center text-electric-blue border border-electric-blue/20">
           <CheckIcon class="w-8 h-8" />
         </div>
         <h3 class="font-display font-bold text-navy text-2xl">Application Submitted!</h3>
         <p class="font-body text-mid text-sm max-w-sm font-light leading-relaxed">
           Application received. We'll review it and be in touch within 5 business days.
         </p>
-        <AppButton variant="teal" size="md" @click="close">
+        <AppButton variant="electric-blue" size="md" @click="close">
           Return to Careers
         </AppButton>
       </div>
@@ -30,7 +30,7 @@
             <input
               v-model="form.name"
               type="text"
-              class="w-full px-4 py-2 border border-border rounded-lg focus:outline-hidden focus:border-teal focus:ring-1 focus:ring-teal bg-mist/20"
+              class="w-full px-4 py-2 border border-border rounded-lg focus:outline-hidden focus:border-electric-blue focus:ring-1 focus:ring-electric-blue bg-mist/20"
               placeholder="Elena Rostova"
             />
             <span v-if="errors.name" class="block text-red-500 text-xs mt-1">{{ errors.name }}</span>
@@ -41,7 +41,7 @@
             <input
               v-model="form.email"
               type="email"
-              class="w-full px-4 py-2 border border-border rounded-lg focus:outline-hidden focus:border-teal focus:ring-1 focus:ring-teal bg-mist/20"
+              class="w-full px-4 py-2 border border-border rounded-lg focus:outline-hidden focus:border-electric-blue focus:ring-1 focus:ring-electric-blue bg-mist/20"
               placeholder="elena@company.com"
             />
             <span v-if="errors.email" class="block text-red-500 text-xs mt-1">{{ errors.email }}</span>
@@ -55,7 +55,7 @@
             <input
               v-model="form.phone"
               type="tel"
-              class="w-full px-4 py-2 border border-border rounded-lg focus:outline-hidden focus:border-teal focus:ring-1 focus:ring-teal bg-mist/20"
+              class="w-full px-4 py-2 border border-border rounded-lg focus:outline-hidden focus:border-electric-blue focus:ring-1 focus:ring-electric-blue bg-mist/20"
               placeholder="+44 7700 900077"
             />
             <span v-if="errors.phone" class="block text-red-500 text-xs mt-1">{{ errors.phone }}</span>
@@ -66,7 +66,7 @@
             <input
               v-model="form.linkedinUrl"
               type="text"
-              class="w-full px-4 py-2 border border-border rounded-lg focus:outline-hidden focus:border-teal focus:ring-1 focus:ring-teal bg-mist/20"
+              class="w-full px-4 py-2 border border-border rounded-lg focus:outline-hidden focus:border-electric-blue focus:ring-1 focus:ring-electric-blue bg-mist/20"
               placeholder="linkedin.com/in/elena-rostova"
             />
             <span v-if="errors.linkedinUrl" class="block text-red-500 text-xs mt-1">{{ errors.linkedinUrl }}</span>
@@ -83,7 +83,7 @@
             @click="triggerCvSelect"
             class="relative border-2 border-dashed rounded-xl p-5 text-center cursor-pointer transition-colors duration-200"
             :class="[
-              isCvDragOver ? 'border-teal bg-teal/5' : 'border-border hover:border-teal'
+              isCvDragOver ? 'border-electric-blue bg-electric-blue/5' : 'border-border hover:border-electric-blue'
             ]"
           >
             <input
@@ -124,7 +124,7 @@
             @click="triggerCoverLetterSelect"
             class="relative border-2 border-dashed rounded-xl p-5 text-center cursor-pointer transition-colors duration-200"
             :class="[
-              isCoverLetterDragOver ? 'border-teal bg-teal/5' : 'border-border hover:border-teal'
+              isCoverLetterDragOver ? 'border-electric-blue bg-electric-blue/5' : 'border-border hover:border-electric-blue'
             ]"
           >
             <input
@@ -165,7 +165,7 @@
           <AppButton variant="secondary" size="md" type="button" @click="close" :disabled="submitting">
             Cancel
           </AppButton>
-          <AppButton variant="teal" size="md" type="submit" :loading="submitting">
+          <AppButton variant="electric-blue" size="md" type="submit" :loading="submitting">
             Submit Application
           </AppButton>
         </div>

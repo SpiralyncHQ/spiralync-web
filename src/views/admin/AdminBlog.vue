@@ -3,7 +3,7 @@
     <template #header-actions>
       <AppButton
         v-if="mode === 'list'"
-        variant="teal"
+        variant="electric-blue"
         size="sm"
         @click="openNewEditor"
       >
@@ -23,14 +23,14 @@
               v-model="filters.search"
               type="text"
               placeholder="Search posts by title..."
-              class="w-full pl-9 pr-4 py-2 text-sm border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-teal/30 focus:border-teal"
+              class="w-full pl-9 pr-4 py-2 text-sm border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-electric-blue/30 focus:border-electric-blue"
               @input="resetAndFetch"
             />
           </div>
           <!-- Category -->
           <select
             v-model="filters.category"
-            class="px-3 py-2 text-sm border border-border rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-teal/30 focus:border-teal"
+            class="px-3 py-2 text-sm border border-border rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-electric-blue/30 focus:border-electric-blue"
             @change="resetAndFetch"
           >
             <option value="">All Categories</option>
@@ -45,7 +45,7 @@
           <!-- Status -->
           <select
             v-model="filters.status"
-            class="px-3 py-2 text-sm border border-border rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-teal/30 focus:border-teal"
+            class="px-3 py-2 text-sm border border-border rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-electric-blue/30 focus:border-electric-blue"
             @change="resetAndFetch"
           >
             <option value="">All Statuses</option>
@@ -86,7 +86,7 @@
                   <input
                     type="checkbox"
                     :checked="isAllSelected"
-                    class="rounded border-border focus:ring-teal focus:ring-offset-0 text-teal"
+                    class="rounded border-border focus:ring-electric-blue focus:ring-offset-0 text-electric-blue"
                     @change="toggleSelectAll"
                   />
                 </th>
@@ -111,7 +111,7 @@
                     type="checkbox"
                     v-model="selectedIds"
                     :value="post.id"
-                    class="rounded border-border focus:ring-teal focus:ring-offset-0 text-teal"
+                    class="rounded border-border focus:ring-electric-blue focus:ring-offset-0 text-electric-blue"
                   />
                 </td>
                 <!-- Thumbnail -->
@@ -156,7 +156,7 @@
                   <div class="flex items-center justify-end gap-2">
                     <button
                       type="button"
-                      class="p-1 text-charcoal hover:text-teal hover:bg-mist rounded cursor-pointer transition-colors"
+                      class="p-1 text-charcoal hover:text-electric-blue hover:bg-mist rounded cursor-pointer transition-colors"
                       title="Edit Post"
                       @click="openEditEditor(post)"
                     >
@@ -164,7 +164,7 @@
                     </button>
                     <button
                       type="button"
-                      class="p-1 text-charcoal hover:text-teal hover:bg-mist rounded cursor-pointer transition-colors"
+                      class="p-1 text-charcoal hover:text-electric-blue hover:bg-mist rounded cursor-pointer transition-colors"
                       :title="post.published ? 'Revert to Draft' : 'Publish Post'"
                       @click="togglePublishState(post)"
                     >
@@ -221,7 +221,7 @@
         <div class="flex items-center justify-between border-b border-border pb-4">
           <button
             type="button"
-            class="text-sm font-semibold text-charcoal hover:text-teal flex items-center gap-1 cursor-pointer focus:outline-none"
+            class="text-sm font-semibold text-charcoal hover:text-electric-blue flex items-center gap-1 cursor-pointer focus:outline-none"
             @click="exitEditor"
           >
             <ChevronLeftIcon class="w-4 h-4" /> Back to posts
@@ -231,7 +231,7 @@
             <span v-if="saveStatus === 'saving'" class="flex items-center gap-1">
               <AppSpinner size="sm" class="w-3 h-3 text-mid" /> Auto-saving...
             </span>
-            <span v-else-if="saveStatus === 'saved'" class="text-teal">
+            <span v-else-if="saveStatus === 'saved'" class="text-electric-blue">
               Draft auto-saved
             </span>
             <span v-else-if="hasUnsavedChanges" class="text-amber-600">
@@ -306,7 +306,7 @@
             <div v-else class="text-center space-y-2">
               <UploadCloudIcon class="mx-auto w-8 h-8 text-mid" />
               <p class="text-xs text-charcoal/80">
-                <span class="text-teal font-semibold">Click to upload</span> or drag and drop featured image
+                <span class="text-electric-blue font-semibold">Click to upload</span> or drag and drop featured image
               </p>
               <p class="text-[10px] text-mid">PNG, JPG, or WEBP up to 5MB</p>
             </div>
@@ -336,7 +336,7 @@
                   v-model="form.published"
                   type="radio"
                   :value="false"
-                  class="text-teal focus:ring-teal border-border"
+                  class="text-electric-blue focus:ring-electric-blue border-border"
                 />
                 Draft
               </label>
@@ -345,7 +345,7 @@
                   v-model="form.published"
                   type="radio"
                   :value="true"
-                  class="text-teal focus:ring-teal border-border"
+                  class="text-electric-blue focus:ring-electric-blue border-border"
                 />
                 Published
               </label>
@@ -361,7 +361,7 @@
                 Save Draft
               </AppButton>
               <AppButton
-                variant="teal"
+                variant="electric-blue"
                 size="sm"
                 :loading="isSaving"
                 @click="publishPost"
@@ -378,7 +378,7 @@
             <h4 class="text-xs font-bold text-mid uppercase tracking-wider">Category</h4>
             <select
               v-model="form.category"
-              class="w-full px-3 py-2 text-sm border border-border rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-teal/30 focus:border-teal"
+              class="w-full px-3 py-2 text-sm border border-border rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-electric-blue/30 focus:border-electric-blue"
             >
               <option value="">Select category...</option>
               <option
@@ -395,7 +395,7 @@
               <button
                 v-if="!showNewCategoryInput"
                 type="button"
-                class="text-xs font-semibold text-teal hover:underline flex items-center gap-1 cursor-pointer focus:outline-none"
+                class="text-xs font-semibold text-electric-blue hover:underline flex items-center gap-1 cursor-pointer focus:outline-none"
                 @click="showNewCategoryInput = true"
               >
                 + Create new category
@@ -405,12 +405,12 @@
                   v-model="newCategoryName"
                   type="text"
                   placeholder="New category..."
-                  class="flex-1 px-2.5 py-1 text-xs border border-border rounded focus:outline-none focus:border-teal"
+                  class="flex-1 px-2.5 py-1 text-xs border border-border rounded focus:outline-none focus:border-electric-blue"
                   @keyup.enter="createInlineCategory"
                 />
                 <button
                   type="button"
-                  class="px-2 py-1 bg-teal text-white text-xs font-semibold rounded hover:bg-navy transition-colors cursor-pointer"
+                  class="px-2 py-1 bg-electric-blue text-white text-xs font-semibold rounded hover:bg-navy transition-colors cursor-pointer"
                   @click="createInlineCategory"
                 >
                   Add
@@ -438,7 +438,7 @@
                   v-model="form.metaTitle"
                   type="text"
                   placeholder="SEO title..."
-                  class="w-full px-3 py-2 text-sm border border-border rounded-lg focus:outline-none focus:border-teal"
+                  class="w-full px-3 py-2 text-sm border border-border rounded-lg focus:outline-none focus:border-electric-blue"
                 />
               </div>
               <div>
@@ -450,7 +450,7 @@
                   v-model="form.metaDescription"
                   rows="3"
                   placeholder="SEO description..."
-                  class="w-full px-3 py-2 text-sm border border-border rounded-lg focus:outline-none focus:border-teal resize-none"
+                  class="w-full px-3 py-2 text-sm border border-border rounded-lg focus:outline-none focus:border-electric-blue resize-none"
                   maxlength="160"
                 ></textarea>
               </div>
@@ -478,7 +478,7 @@
           <div class="space-y-2">
             <h4 class="text-xs font-bold text-mid uppercase tracking-wider">Read Time</h4>
             <p class="text-sm font-semibold text-navy flex items-center gap-1.5">
-              <ClockIcon class="w-4 h-4 text-teal" /> Approx. {{ readTime }} min read
+              <ClockIcon class="w-4 h-4 text-electric-blue" /> Approx. {{ readTime }} min read
             </p>
             <p class="text-[10px] text-mid">Calculated automatically based on word count ({{ wordCount }} words ÷ 200).</p>
           </div>

@@ -28,7 +28,7 @@
           :key="item.path"
           :to="item.path"
           class="flex items-center justify-between gap-3 px-4 py-3 rounded-lg text-sm font-medium text-mist/70 hover:bg-slate hover:text-white transition-all duration-200"
-          active-class="bg-teal! text-navy! font-semibold"
+          active-class="bg-electric-blue! text-navy! font-semibold"
           @click="$emit('close')"
         >
           <div class="flex items-center gap-3 truncate">
@@ -37,7 +37,7 @@
           </div>
           <span
             v-if="item.name === 'Enquiries' && enquiriesStore.unreadCount > 0"
-            class="bg-teal text-navy text-xs font-bold px-2 py-0.5 rounded-full flex-shrink-0"
+            class="bg-electric-blue text-navy text-xs font-bold px-2 py-0.5 rounded-full flex-shrink-0"
           >
             {{ enquiriesStore.unreadCount }}
           </span>
@@ -46,7 +46,7 @@
 
       <!-- Security & Administration Section (Bottom partitioned) -->
       <div v-if="authStore.isSuperAdmin" class="pt-4 border-t border-slate/20 space-y-3 mt-auto">
-        <p class="px-4 text-[10px] font-bold text-teal uppercase tracking-wider select-none">
+        <p class="px-4 text-[10px] font-bold text-electric-blue uppercase tracking-wider select-none">
           Administration
         </p>
         <nav class="space-y-1">
@@ -55,7 +55,7 @@
             :key="item.path"
             :to="item.path"
             class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-xs font-medium text-mist/60 hover:bg-slate hover:text-white transition-all duration-200"
-            active-class="bg-teal! text-navy! font-semibold"
+            active-class="bg-electric-blue! text-navy! font-semibold"
             @click="$emit('close')"
           >
             <component :is="item.icon" class="w-4 h-4 flex-shrink-0" />
@@ -76,7 +76,7 @@
         </div>
         <button
           type="button"
-          class="p-2 rounded-lg text-mist/60 hover:text-teal hover:bg-slate transition-colors cursor-pointer"
+          class="p-2 rounded-lg text-mist/60 hover:text-electric-blue hover:bg-slate transition-colors cursor-pointer"
           aria-label="Log out"
           @click="handleLogout"
         >

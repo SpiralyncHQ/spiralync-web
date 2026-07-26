@@ -10,14 +10,14 @@
         :key="toast.id"
         class="pointer-events-auto bg-white border-l-4 rounded-lg shadow-lg flex items-start gap-3 p-4 select-none relative overflow-hidden transition-all duration-300"
         :class="[
-          toast.type === 'success' ? 'border-teal' : '',
+          toast.type === 'success' ? 'border-electric-blue' : '',
           toast.type === 'error' ? 'border-red-500' : '',
           toast.type === 'info' ? 'border-navy' : ''
         ]"
       >
         <!-- Icon -->
         <div class="flex-shrink-0 mt-0.5">
-          <CheckCircleIcon v-if="toast.type === 'success'" class="w-5 h-5 text-teal" />
+          <CheckCircleIcon v-if="toast.type === 'success'" class="w-5 h-5 text-electric-blue" />
           <AlertCircleIcon v-else-if="toast.type === 'error'" class="w-5 h-5 text-red-500" />
           <InfoIcon v-else class="w-5 h-5 text-navy" />
         </div>

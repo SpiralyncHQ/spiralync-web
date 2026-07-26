@@ -14,7 +14,7 @@
 
 interface Props {
   size?: 'sm' | 'md' | 'lg'
-  color?: 'navy' | 'teal' | 'white'
+  color?: 'navy' | 'electric-blue' | 'white'
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -30,7 +30,7 @@ const sizeClasses = {
 
 const colorClasses = {
   navy: 'border-navy/20 border-t-navy',
-  teal: 'border-teal/20 border-t-teal',
+  'electric-blue': 'border-electric-blue/20 border-t-electric-blue',
   white: 'border-white/20 border-t-white'
 }
 </script>

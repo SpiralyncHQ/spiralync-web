@@ -15,7 +15,7 @@
               class="px-4 py-2 border-b-2 font-semibold text-xs uppercase tracking-wider transition-all duration-200 cursor-pointer focus:outline-none"
               :class="[
                 activeTab === tab.value
-                  ? 'border-teal text-teal font-extrabold'
+                  ? 'border-electric-blue text-electric-blue font-extrabold'
                   : 'border-transparent text-mid hover:text-charcoal'
               ]"
               @click="setTab(tab.value)"
@@ -23,7 +23,7 @@
               {{ tab.label }}
               <span
                 v-if="tab.value === 'unread' && enquiriesStore.unreadCount > 0"
-                class="ml-1 px-1.5 py-0.5 text-[10px] font-extrabold bg-teal text-navy rounded-full"
+                class="ml-1 px-1.5 py-0.5 text-[10px] font-extrabold bg-electric-blue text-navy rounded-full"
               >
                 {{ enquiriesStore.unreadCount }}
               </span>
@@ -37,7 +37,7 @@
               v-model="searchText"
               type="text"
               placeholder="Search by name, email..."
-              class="w-full pl-9 pr-4 py-2 text-xs border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-teal/30 focus:border-teal bg-mist/20"
+              class="w-full pl-9 pr-4 py-2 text-xs border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-electric-blue/30 focus:border-electric-blue bg-mist/20"
               @input="currentPage = 1"
             />
           </div>
@@ -90,7 +90,7 @@
                   <input
                     type="checkbox"
                     :checked="isAllSelected"
-                    class="rounded border-border focus:ring-teal focus:ring-offset-0 text-teal cursor-pointer"
+                    class="rounded border-border focus:ring-electric-blue focus:ring-offset-0 text-electric-blue cursor-pointer"
                     @change="toggleSelectAll"
                   />
                 </th>
@@ -107,7 +107,7 @@
                 v-for="enq in paginatedEnquiries"
                 :key="enq.id"
                 class="hover:bg-mist/10 cursor-pointer"
-                :class="{ 'bg-teal/5 font-medium': !enq.read }"
+                :class="{ 'bg-electric-blue/5 font-medium': !enq.read }"
                 @click="openDetail(enq)"
               >
                 <!-- Checkbox -->
@@ -116,7 +116,7 @@
                     type="checkbox"
                     v-model="selectedIds"
                     :value="enq.id"
-                    class="rounded border-border focus:ring-teal focus:ring-offset-0 text-teal cursor-pointer"
+                    class="rounded border-border focus:ring-electric-blue focus:ring-offset-0 text-electric-blue cursor-pointer"
                   />
                 </td>
 
@@ -162,7 +162,7 @@
                   <span class="flex items-center gap-1.5 text-xs">
                     <span
                       class="w-2 h-2 rounded-full"
-                      :class="enq.read ? 'bg-mid/30' : 'bg-teal'"
+                      :class="enq.read ? 'bg-mid/30' : 'bg-electric-blue'"
                     ></span>
                     {{ enq.read ? 'Read' : 'Unread' }}
                   </span>
@@ -173,7 +173,7 @@
                   <div class="flex items-center justify-end gap-1">
                     <button
                       type="button"
-                      class="p-1.5 text-charcoal hover:text-teal hover:bg-mist rounded cursor-pointer transition-colors"
+                      class="p-1.5 text-charcoal hover:text-electric-blue hover:bg-mist rounded cursor-pointer transition-colors"
                       title="View Details"
                       @click="openDetail(enq)"
                     >
@@ -181,7 +181,7 @@
                     </button>
                     <button
                       type="button"
-                      class="p-1.5 text-charcoal hover:text-teal hover:bg-mist rounded cursor-pointer transition-colors"
+                      class="p-1.5 text-charcoal hover:text-electric-blue hover:bg-mist rounded cursor-pointer transition-colors"
                       title="Archive Enquiry"
                       @click="archiveEnquiry(enq)"
                     >
@@ -249,7 +249,7 @@
             <p class="text-[10px] text-mid uppercase font-bold tracking-wider">Date Received</p>
             <p class="text-xs font-semibold text-navy">{{ formatDate(selectedEnquiry.createdAt) }}</p>
             <p class="text-[10px] text-charcoal/70">
-              Type: <span class="font-bold text-teal">{{ selectedEnquiry.type === 'quote' ? 'Quote Estimate' : 'General Contact' }}</span>
+              Type: <span class="font-bold text-electric-blue">{{ selectedEnquiry.type === 'quote' ? 'Quote Estimate' : 'General Contact' }}</span>
             </p>
           </div>
         </div>
@@ -258,7 +258,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div class="border border-border p-3.5 rounded-lg">
             <p class="text-[10px] font-bold text-mid uppercase tracking-wider mb-0.5">Email Address</p>
-            <a :href="`mailto:${selectedEnquiry.email}`" class="text-teal font-semibold hover:underline">
+            <a :href="`mailto:${selectedEnquiry.email}`" class="text-electric-blue font-semibold hover:underline">
               {{ selectedEnquiry.email }}
             </a>
           </div>
@@ -332,7 +332,7 @@
             </AppButton>
             <a
               :href="`mailto:${selectedEnquiry.email}?subject=Re: Your Spiralync enquiry`"
-              class="inline-flex items-center justify-center font-body font-semibold transition-all duration-200 px-5 py-2.5 text-sm bg-teal hover:bg-navy text-navy hover:text-white rounded-lg shadow-xs cursor-pointer select-none border-0"
+              class="inline-flex items-center justify-center font-body font-semibold transition-all duration-200 px-5 py-2.5 text-sm bg-electric-blue hover:bg-navy text-navy hover:text-white rounded-lg shadow-xs cursor-pointer select-none border-0"
             >
               Reply by email
             </a>

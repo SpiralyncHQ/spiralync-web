@@ -16,16 +16,16 @@
           
           <!-- Breadcrumbs -->
           <nav class="flex items-center gap-2 text-xs sm:text-sm text-mid text-left" aria-label="Breadcrumb">
-            <RouterLink to="/" class="hover:text-teal transition-colors">Home</RouterLink>
+            <RouterLink to="/" class="hover:text-electric-blue transition-colors">Home</RouterLink>
             <span>/</span>
-            <RouterLink to="/blog" class="hover:text-teal transition-colors">Blog</RouterLink>
+            <RouterLink to="/blog" class="hover:text-electric-blue transition-colors">Blog</RouterLink>
             <span>/</span>
             <span class="text-navy font-medium truncate max-w-[200px] sm:max-w-xs">{{ post.title }}</span>
           </nav>
 
           <!-- Post Header -->
           <header class="space-y-6 text-left max-w-4xl">
-            <span class="bg-teal/10 text-teal text-xs font-semibold px-3 py-1.5 rounded-full inline-block">
+            <span class="bg-electric-blue/10 text-electric-blue text-xs font-semibold px-3 py-1.5 rounded-full inline-block">
               {{ post.category }}
             </span>
             
@@ -35,7 +35,7 @@
 
             <div class="flex items-center gap-4 text-xs sm:text-sm text-mid pt-2 border-b border-border pb-6">
               <!-- Author Initials Circle -->
-              <div class="w-10 h-10 rounded-full bg-teal/10 text-teal flex items-center justify-center font-display font-bold text-xs border border-teal/20">
+              <div class="w-10 h-10 rounded-full bg-electric-blue/10 text-electric-blue flex items-center justify-center font-display font-bold text-xs border border-electric-blue/20">
                 {{ getInitials(post.author) }}
               </div>
               <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3 text-left">
@@ -44,7 +44,7 @@
                 <span>Published {{ formattedDate }}</span>
                 <span class="hidden sm:inline text-mid/50">&middot;</span>
                 <span class="flex items-center gap-1">
-                  <ClockIcon class="w-3.5 h-3.5 text-teal inline" />
+                  <ClockIcon class="w-3.5 h-3.5 text-electric-blue inline" />
                   {{ post.readTimeMinutes }} min read
                 </span>
               </div>
@@ -59,7 +59,7 @@
                 class="w-full h-full object-cover"
               />
               <div v-else class="w-full h-full bg-gradient-to-br from-navy via-slate to-navy flex items-center justify-center">
-                <div class="w-24 h-24 rounded-full border-4 border-teal/25 flex items-center justify-center text-teal font-display font-black text-5xl">
+                <div class="w-24 h-24 rounded-full border-4 border-electric-blue/25 flex items-center justify-center text-electric-blue font-display font-black text-5xl">
                   C
                 </div>
               </div>
@@ -81,7 +81,7 @@
                   About the Author
                 </h4>
                 <div class="flex items-center gap-3">
-                  <div class="w-12 h-12 rounded-full bg-teal/10 text-teal flex items-center justify-center font-display font-extrabold text-sm border border-teal/20">
+                  <div class="w-12 h-12 rounded-full bg-electric-blue/10 text-electric-blue flex items-center justify-center font-display font-extrabold text-sm border border-electric-blue/20">
                     {{ getInitials(post.author) }}
                   </div>
                   <div>
@@ -106,7 +106,7 @@
                     class="flex-1 flex justify-center relative font-semibold"
                     @click="copyLink"
                   >
-                    <span v-if="shareCopied" class="text-teal animate-pulse">Copied!</span>
+                    <span v-if="shareCopied" class="text-electric-blue animate-pulse">Copied!</span>
                     <span v-else class="flex items-center gap-1.5">
                       <LinkIcon class="w-3.5 h-3.5" /> Copy Link
                     </span>
@@ -145,9 +145,9 @@
                   <li v-for="recent in recentPosts" :key="recent.id">
                     <RouterLink
                       :to="`/blog/${recent.slug}`"
-                      class="group block space-y-1 hover:text-teal transition-colors"
+                      class="group block space-y-1 hover:text-electric-blue transition-colors"
                     >
-                      <h5 class="font-body font-bold text-navy text-sm group-hover:text-teal line-clamp-2 leading-snug">
+                      <h5 class="font-body font-bold text-navy text-sm group-hover:text-electric-blue line-clamp-2 leading-snug">
                         {{ recent.title }}
                       </h5>
                       <span class="text-[10px] text-mid uppercase font-semibold tracking-wider">
@@ -420,7 +420,7 @@ onMounted(async () => {
 }
 
 .blog-prose a {
-  color: var(--color-teal);
+  color: var(--color-electric-blue);
   text-decoration: underline;
   font-weight: 500;
 }
@@ -460,7 +460,7 @@ onMounted(async () => {
 }
 
 .blog-prose blockquote {
-  border-left: 4px solid var(--color-teal);
+  border-left: 4px solid var(--color-electric-blue);
   padding: 1rem 1.5rem;
   margin: 2rem 0;
   color: var(--color-slate);

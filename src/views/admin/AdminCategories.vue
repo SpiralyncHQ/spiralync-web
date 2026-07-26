@@ -46,7 +46,7 @@
                     v-model="editingForm.icon"
                     type="text"
                     placeholder="Emoji"
-                    class="w-12 px-2 py-1 text-center border border-border rounded focus:outline-none focus:border-teal"
+                    class="w-12 px-2 py-1 text-center border border-border rounded focus:outline-none focus:border-electric-blue"
                   />
                 </td>
 
@@ -60,7 +60,7 @@
                     v-model="editingForm.name"
                     type="text"
                     required
-                    class="w-full max-w-xs px-2.5 py-1 border border-border rounded focus:outline-none focus:border-teal"
+                    class="w-full max-w-xs px-2.5 py-1 border border-border rounded focus:outline-none focus:border-electric-blue"
                     @input="onEditingNameInput"
                   />
                 </td>
@@ -90,7 +90,7 @@
                     v-model.number="editingForm.order"
                     type="number"
                     min="0"
-                    class="w-16 px-2 py-1 border border-border rounded focus:outline-none focus:border-teal"
+                    class="w-16 px-2 py-1 border border-border rounded focus:outline-none focus:border-electric-blue"
                   />
                 </td>
 
@@ -99,7 +99,7 @@
                   <div v-if="editingCategoryId !== cat.id" class="flex items-center justify-end gap-2">
                     <button
                       type="button"
-                      class="p-1 text-charcoal hover:text-teal hover:bg-mist rounded cursor-pointer transition-colors"
+                      class="p-1 text-charcoal hover:text-electric-blue hover:bg-mist rounded cursor-pointer transition-colors"
                       title="Edit Category"
                       @click="startEdit(cat)"
                     >
@@ -121,7 +121,7 @@
                   <div v-else class="flex items-center justify-end gap-2">
                     <button
                       type="button"
-                      class="p-1 text-teal hover:bg-mist rounded cursor-pointer transition-colors"
+                      class="p-1 text-electric-blue hover:bg-mist rounded cursor-pointer transition-colors"
                       title="Save Changes"
                       @click="saveEdit(cat.id)"
                     >
@@ -141,7 +141,7 @@
 
               <!-- Always-visible empty row for adding a new Category -->
               <tr class="bg-mist/10">
-                <td class="px-6 py-4 text-center font-bold text-teal text-base">
+                <td class="px-6 py-4 text-center font-bold text-electric-blue text-base">
                   +
                 </td>
                 
@@ -151,7 +151,7 @@
                     v-model="newCategory.icon"
                     type="text"
                     placeholder="Emoji (e.g. 💻)"
-                    class="w-full px-2.5 py-1.5 border border-border rounded-lg bg-white focus:outline-none focus:border-teal"
+                    class="w-full px-2.5 py-1.5 border border-border rounded-lg bg-white focus:outline-none focus:border-electric-blue"
                   />
                 </td>
 
@@ -161,7 +161,7 @@
                     v-model="newCategory.name"
                     type="text"
                     placeholder="New category name..."
-                    class="w-full max-w-xs px-2.5 py-1.5 border border-border rounded-lg bg-white focus:outline-none focus:border-teal font-semibold"
+                    class="w-full max-w-xs px-2.5 py-1.5 border border-border rounded-lg bg-white focus:outline-none focus:border-electric-blue font-semibold"
                     @input="onNewNameInput"
                   />
                 </td>
@@ -183,14 +183,14 @@
                     type="number"
                     min="0"
                     placeholder="Order"
-                    class="w-16 px-2.5 py-1.5 border border-border rounded-lg bg-white focus:outline-none focus:border-teal"
+                    class="w-16 px-2.5 py-1.5 border border-border rounded-lg bg-white focus:outline-none focus:border-electric-blue"
                   />
                 </td>
 
                 <!-- Add Button -->
                 <td class="px-6 py-4 text-right">
                   <AppButton
-                    variant="teal"
+                    variant="electric-blue"
                     size="sm"
                     class="w-full max-w-[100px]"
                     @click="addCategory"

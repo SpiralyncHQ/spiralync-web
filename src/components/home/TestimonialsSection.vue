@@ -5,7 +5,7 @@
       <!-- Header -->
       <div class="flex flex-col md:flex-row md:justify-between md:items-end gap-6 mb-12">
         <div class="space-y-4 text-left" data-reveal>
-          <span class="block font-body font-semibold text-teal text-xs tracking-wider uppercase">
+          <span class="block font-body font-semibold text-electric-blue text-xs tracking-wider uppercase">
             Reviews
           </span>
           <h2 class="font-display font-extrabold text-navy text-3xl sm:text-4xl md:text-5xl leading-tight">
@@ -20,14 +20,14 @@
         <div class="hidden md:flex gap-3" data-reveal>
           <button
             type="button"
-            class="swiper-prev-btn p-3 bg-white hover:bg-teal text-navy hover:text-white rounded-full shadow-[0_2px_8px_rgba(10,37,64,0.06)] border border-border cursor-pointer transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-teal/30"
+            class="swiper-prev-btn p-3 bg-white hover:bg-electric-blue text-navy hover:text-white rounded-full shadow-[0_2px_8px_rgba(10,37,64,0.06)] border border-border cursor-pointer transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-electric-blue/30"
             aria-label="Previous slide"
           >
             <ChevronLeftIcon class="w-5 h-5" />
           </button>
           <button
             type="button"
-            class="swiper-next-btn p-3 bg-white hover:bg-teal text-navy hover:text-white rounded-full shadow-[0_2px_8px_rgba(10,37,64,0.06)] border border-border cursor-pointer transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-teal/30"
+            class="swiper-next-btn p-3 bg-white hover:bg-electric-blue text-navy hover:text-white rounded-full shadow-[0_2px_8px_rgba(10,37,64,0.06)] border border-border cursor-pointer transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-electric-blue/30"
             aria-label="Next slide"
           >
             <ChevronRightIcon class="w-5 h-5" />
@@ -62,7 +62,7 @@
             <AppCard class="flex flex-col h-full justify-between select-none p-6 text-left border border-border bg-white rounded-card">
               <div class="space-y-4">
                 <!-- Stars -->
-                <div class="flex gap-0.5 text-teal text-lg leading-none" aria-hidden="true">
+                <div class="flex gap-0.5 text-electric-blue text-lg leading-none" aria-hidden="true">
                   <span v-for="i in 5" :key="i">
                     {{ i <= item.rating ? '★' : '☆' }}
                   </span>
@@ -84,7 +84,7 @@
                 />
                 <div
                   v-else
-                  class="w-11 h-11 rounded-full bg-teal/10 text-teal flex items-center justify-center font-display font-bold text-sm border border-teal/20"
+                  class="w-11 h-11 rounded-full bg-electric-blue/10 text-electric-blue flex items-center justify-center font-display font-bold text-sm border border-electric-blue/20"
                 >
                   {{ getInitials(item.clientName) }}
                 </div>

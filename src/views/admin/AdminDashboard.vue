@@ -7,9 +7,9 @@
         :to="stat.path"
         class="block group hover:-translate-y-1 transition-all duration-300"
       >
-        <AppCard class="h-full border border-border group-hover:border-teal/40 group-hover:shadow-md transition-all duration-300">
+        <AppCard class="h-full border border-border group-hover:border-electric-blue/40 group-hover:shadow-md transition-all duration-300">
           <div class="space-y-2 font-body">
-            <p class="text-xs font-semibold text-mid group-hover:text-teal uppercase tracking-wider transition-colors duration-200">
+            <p class="text-xs font-semibold text-mid group-hover:text-electric-blue uppercase tracking-wider transition-colors duration-200">
               {{ stat.name }}
             </p>
             <h3 class="text-3xl font-display font-extrabold text-navy">

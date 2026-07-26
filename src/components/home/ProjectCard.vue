@@ -2,7 +2,7 @@
   <AppCard
     hoverable
     clickable
-    class="group flex flex-col h-full overflow-hidden border-t-2! hover:border-t-teal! border-t-transparent"
+    class="group flex flex-col h-full overflow-hidden border-t-2! hover:border-t-electric-blue! border-t-transparent"
     @click="$emit('select', project)"
   >
     <!-- Image -->
@@ -21,7 +21,7 @@
       <div v-if="!isLoaded" class="absolute inset-0 bg-gradient-to-r from-mist/50 via-mist/80 to-mist/50 animate-pulse"></div>
 
       <!-- Category Badge -->
-      <span class="absolute top-4 left-4 bg-teal text-white text-[10px] font-semibold tracking-wider uppercase px-2.5 py-1 rounded-full shadow-xs z-10">
+      <span class="absolute top-4 left-4 bg-electric-blue text-white text-[10px] font-semibold tracking-wider uppercase px-2.5 py-1 rounded-full shadow-xs z-10">
         {{ getCategoryName(project.category) }}
       </span>
     </div>
@@ -29,7 +29,7 @@
     <!-- Content -->
     <div class="flex-1 flex flex-col justify-between text-left">
       <div class="space-y-2">
-        <h3 class="font-display font-bold text-navy text-lg group-hover:text-teal transition-colors duration-250">
+        <h3 class="font-display font-bold text-navy text-lg group-hover:text-electric-blue transition-colors duration-250">
           {{ project.title }}
         </h3>
         <p class="font-body font-normal text-mid text-sm leading-relaxed line-clamp-2">
@@ -37,7 +37,7 @@
         </p>
       </div>
 
-      <div class="pt-4 border-t border-border mt-4 flex items-center text-teal font-body text-xs font-semibold uppercase tracking-wider group-hover:translate-x-1 transition-transform duration-200">
+      <div class="pt-4 border-t border-border mt-4 flex items-center text-electric-blue font-body text-xs font-semibold uppercase tracking-wider group-hover:translate-x-1 transition-transform duration-200">
         <span>View Project &rarr;</span>
       </div>
     </div>

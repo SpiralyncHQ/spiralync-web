@@ -2,7 +2,7 @@
   <AdminLayout title="Job Listings">
     <template #header-actions>
       <AppButton
-        variant="teal"
+        variant="electric-blue"
         size="sm"
         @click="openNewRoleModal"
       >
@@ -23,7 +23,7 @@
       <div
         v-for="role in contentStore.careers"
         :key="role.id"
-        class="bg-white border border-border p-5 rounded-xl shadow-xs hover:shadow-sm hover:border-teal/30 transition-all duration-200"
+        class="bg-white border border-border p-5 rounded-xl shadow-xs hover:shadow-sm hover:border-electric-blue/30 transition-all duration-200"
       >
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <!-- Main Details -->
@@ -56,7 +56,7 @@
             <!-- View Applications Link -->
             <button
               type="button"
-              class="text-xs font-semibold text-teal hover:underline flex items-center gap-1 cursor-pointer focus:outline-none"
+              class="text-xs font-semibold text-electric-blue hover:underline flex items-center gap-1 cursor-pointer focus:outline-none"
               @click="viewApplications(role)"
             >
               <UsersIcon class="w-4 h-4" /> View applications
@@ -66,7 +66,7 @@
               <!-- Active/Archive Toggle -->
               <button
                 type="button"
-                class="p-2 text-charcoal hover:text-teal hover:bg-mist rounded cursor-pointer transition-colors"
+                class="p-2 text-charcoal hover:text-electric-blue hover:bg-mist rounded cursor-pointer transition-colors"
                 :title="role.active ? 'Archive Role' : 'Activate Role'"
                 @click="toggleActiveState(role)"
               >
@@ -77,7 +77,7 @@
               <!-- Edit -->
               <button
                 type="button"
-                class="p-2 text-charcoal hover:text-teal hover:bg-mist rounded cursor-pointer transition-colors"
+                class="p-2 text-charcoal hover:text-electric-blue hover:bg-mist rounded cursor-pointer transition-colors"
                 title="Edit Listing"
                 @click="openEditRoleModal(role)"
               >
@@ -117,7 +117,7 @@
                 type="text"
                 required
                 placeholder="Software Engineer..."
-                class="w-full px-3 py-2 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-teal/30 focus:border-teal"
+                class="w-full px-3 py-2 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-electric-blue/30 focus:border-electric-blue"
                 @change="markDirty"
               />
             </div>
@@ -131,7 +131,7 @@
                 required
                 list="departments"
                 placeholder="e.g. Engineering..."
-                class="w-full px-3 py-2 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-teal/30 focus:border-teal"
+                class="w-full px-3 py-2 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-electric-blue/30 focus:border-electric-blue"
                 @change="markDirty"
               />
               <datalist id="departments">
@@ -150,7 +150,7 @@
                 v-model="form.location"
                 type="text"
                 required
-                class="w-full px-3 py-2 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-teal/30 focus:border-teal"
+                class="w-full px-3 py-2 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-electric-blue/30 focus:border-electric-blue"
                 @change="markDirty"
               />
             </div>
@@ -161,7 +161,7 @@
               <select
                 v-model="form.type"
                 required
-                class="w-full px-3 py-2 border border-border rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-teal/30 focus:border-teal"
+                class="w-full px-3 py-2 border border-border rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-electric-blue/30 focus:border-electric-blue"
                 @change="markDirty"
               >
                 <option value="Full-time">Full-time</option>
@@ -181,7 +181,7 @@
                 v-model="form.salaryRange"
                 type="text"
                 placeholder="e.g. £60,000–£75,000"
-                class="w-full px-3 py-2 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-teal/30 focus:border-teal"
+                class="w-full px-3 py-2 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-electric-blue/30 focus:border-electric-blue"
                 @change="markDirty"
               />
             </div>
@@ -192,7 +192,7 @@
               <input
                 v-model="form.deadline"
                 type="date"
-                class="w-full px-3 py-2 border border-border rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-teal/30 focus:border-teal"
+                class="w-full px-3 py-2 border border-border rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-electric-blue/30 focus:border-electric-blue"
                 @change="markDirty"
               />
             </div>
@@ -206,7 +206,7 @@
                     v-model="form.active"
                     type="radio"
                     :value="true"
-                    class="text-teal focus:ring-teal border-border"
+                    class="text-electric-blue focus:ring-electric-blue border-border"
                     @change="markDirty"
                   />
                   Active
@@ -216,7 +216,7 @@
                     v-model="form.active"
                     type="radio"
                     :value="false"
-                    class="text-teal focus:ring-teal border-border"
+                    class="text-electric-blue focus:ring-electric-blue border-border"
                     @change="markDirty"
                   />
                   Archived
@@ -244,7 +244,7 @@
             <label class="block text-xs font-bold text-navy">Responsibilities</label>
             <button
               type="button"
-              class="text-xs font-bold text-teal hover:underline focus:outline-none cursor-pointer"
+              class="text-xs font-bold text-electric-blue hover:underline focus:outline-none cursor-pointer"
               @click="addResponsibility"
             >
               + Add responsibility
@@ -265,7 +265,7 @@
                 v-model="responsibilities[idx]"
                 type="text"
                 placeholder="Responsibility detail..."
-                class="flex-1 px-3 py-1.5 text-xs border border-border rounded-lg focus:outline-none focus:border-teal"
+                class="flex-1 px-3 py-1.5 text-xs border border-border rounded-lg focus:outline-none focus:border-electric-blue"
                 @input="markDirty"
               />
               
@@ -305,7 +305,7 @@
             <label class="block text-xs font-bold text-navy">Requirements</label>
             <button
               type="button"
-              class="text-xs font-bold text-teal hover:underline focus:outline-none cursor-pointer"
+              class="text-xs font-bold text-electric-blue hover:underline focus:outline-none cursor-pointer"
               @click="addRequirement"
             >
               + Add requirement
@@ -326,7 +326,7 @@
                 v-model="requirements[idx]"
                 type="text"
                 placeholder="Requirement detail..."
-                class="flex-1 px-3 py-1.5 text-xs border border-border rounded-lg focus:outline-none focus:border-teal"
+                class="flex-1 px-3 py-1.5 text-xs border border-border rounded-lg focus:outline-none focus:border-electric-blue"
                 @input="markDirty"
               />
               
@@ -366,7 +366,7 @@
           Cancel
         </AppButton>
         <AppButton
-          variant="teal"
+          variant="electric-blue"
           size="sm"
           :loading="saving"
           @click="saveRole"
@@ -398,10 +398,10 @@
         >
           <div class="space-y-1">
             <h5 class="font-bold text-navy">{{ app.name }}</h5>
-            <p class="text-xs text-charcoal/70">Email: <a :href="`mailto:${app.email}`" class="text-teal hover:underline">{{ app.email }}</a></p>
+            <p class="text-xs text-charcoal/70">Email: <a :href="`mailto:${app.email}`" class="text-electric-blue hover:underline">{{ app.email }}</a></p>
             <p class="text-xs text-charcoal/70">Phone: {{ app.phone }}</p>
             <p v-if="app.linkedinUrl" class="text-xs text-charcoal/70 truncate max-w-sm">
-              LinkedIn: <a :href="app.linkedinUrl" target="_blank" class="text-teal hover:underline">{{ app.linkedinUrl }}</a>
+              LinkedIn: <a :href="app.linkedinUrl" target="_blank" class="text-electric-blue hover:underline">{{ app.linkedinUrl }}</a>
             </p>
             <p class="text-[10px] text-mid">Applied on: {{ formatDate(app.createdAt) }}</p>
           </div>
@@ -411,7 +411,7 @@
               v-if="app.cvUrl"
               :href="app.cvUrl"
               target="_blank"
-              class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-navy hover:bg-teal text-white rounded text-xs font-semibold select-none cursor-pointer transition-colors"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-navy hover:bg-electric-blue text-white rounded text-xs font-semibold select-none cursor-pointer transition-colors"
             >
               <DownloadIcon class="w-3.5 h-3.5" /> Resume / CV
             </a>

@@ -1,18 +1,40 @@
 @import "tailwindcss";
 
 @theme {
-  --color-navy: #0A2540;
-  --color-teal: #00C896;
-  --color-slate: #1E3A5F;
-  --color-mist: #F0F4F8;
+  /* Brand Core Colors */
+  --color-midnight: #020817;
+  --color-brand-navy: #06143A;
+  --color-electric-blue: #008CFF;
+  --color-brand-blue: #1267E8;
+  --color-royal-blue: #2447D8;
+  --color-indigo: #4338CA;
+  --color-purple: #6D28D9;
+  --color-electric-purple: #8B2BE2;
+  --color-magenta: #C026D3;
+  
+  --color-soft-blue: #38BDF8;
+  --color-sky-blue: #60A5FA;
+  --color-soft-purple: #A78BFA;
+  --color-light-lavender: #C4B5FD;
+  
+  --color-slate-100: #E2E8F0;
+  --color-slate-400: #94A3B8;
+  --color-slate-600: #475569;
+  --color-slate-900: #0F172A;
+
+  /* Theme-Dependent CSS Variables */
+  --color-navy: var(--color-navy-dynamic);
+  --color-teal: var(--color-teal-dynamic);
+  --color-electric-blue: var(--color-electric-blue-dynamic);
+  --color-slate: var(--color-slate-dynamic);
+  --color-mist: var(--color-mist-dynamic);
   --color-white: #FFFFFF;
-  --color-charcoal: #1A1A2E;
-  --color-mid: #6B7280;
-  --color-border: #E2E8F0;
+  --color-charcoal: var(--color-charcoal-dynamic);
+  --color-mid: var(--color-mid-dynamic);
+  --color-border: var(--color-border-dynamic);
   
   --radius-card: 1.25rem;
-  
-  --shadow-card: 0 2px 8px rgba(10,37,64,0.08), 0 8px 32px rgba(10,37,64,0.06);
+  --shadow-card: var(--shadow-card-dynamic);
   
   --font-display: 'Plus Jakarta Sans', sans-serif;
   --font-body: 'Inter', sans-serif;
@@ -21,20 +43,30 @@
 
 @layer base {
   :root {
-    --color-navy: #0A2540;
-    --color-teal: #00C896;
-    --color-slate: #1E3A5F;
-    --color-mist: #F0F4F8;
-    --color-white: #FFFFFF;
-    --color-charcoal: #1A1A2E;
-    --color-mid: #6B7280;
-    --color-border: #E2E8F0;
-    --radius-card: 1.25rem;
-    --shadow-card: 0 2px 8px rgba(10,37,64,0.08), 0 8px 32px rgba(10,37,64,0.06);
-    --font-display: 'Plus Jakarta Sans', sans-serif;
-    --font-body: 'Inter', sans-serif;
-    --font-mono: 'JetBrains Mono', monospace;
+    --color-navy-dynamic: #0F172A;              /* Slate 900 */
+    --color-teal-dynamic: #00C896;              /* Teal */
+    --color-electric-blue-dynamic: #008CFF;     /* Electric Blue */
+    --color-slate-dynamic: #E2E8F0;             /* Slate 100 */
+    --color-mist-dynamic: #F8FAFC;              /* Off White */
+    --color-charcoal-dynamic: #0F172A;          /* Slate 900 */
+    --color-mid-dynamic: #475569;               /* Slate 600 */
+    --color-border-dynamic: #E2E8F0;            /* Slate 100 */
+    --shadow-card-dynamic: 0 4px 20px -2px rgba(15, 23, 42, 0.05), 0 2px 10px -1px rgba(15, 23, 42, 0.03);
   }
+
+  html.dark {
+    --color-navy-dynamic: #06143A;              /* Spiralync Navy */
+    --color-teal-dynamic: #00C896;              /* Teal */
+    --color-electric-blue-dynamic: #008CFF;     /* Electric Blue */
+    --color-slate-dynamic: #020817;             /* Spiralync Midnight */
+    --color-mist-dynamic: #E2E8F0;              /* Slate 100 for high-contrast text on always-dark sidebar/header */
+    --color-charcoal-dynamic: #FFFFFF;          /* White */
+    --color-mid-dynamic: #94A3B8;               /* Slate 400 */
+    --color-border-dynamic: rgba(56, 189, 248, 0.15); /* Subtle blue/purple transparency */
+    --shadow-card-dynamic: 0 4px 30px rgba(0, 0, 0, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.05);
+  }
+
+
 
   html { scroll-behavior: smooth; }
 
@@ -52,10 +84,14 @@
 
 @layer utilities {
   .text-gradient {
-    background: linear-gradient(135deg, var(--color-navy) 0%, var(--color-teal) 100%);
+    background: linear-gradient(135deg, #008CFF 0%, #1267E8 35%, #6D28D9 70%, #C026D3 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
+  }
+
+  .bg-brand-gradient {
+    background: linear-gradient(135deg, #008CFF 0%, #1267E8 35%, #6D28D9 70%, #C026D3 100%);
   }
   
   .card-shadow {
@@ -87,67 +123,67 @@
 
 /* Dark Mode Override System */
 html.dark body {
-  background-color: #0b0f19 !important;
-  color: #f1f5f9 !important;
+  background-color: #020817 !important;
+  color: #F8FAFC !important;
 }
 
 /* Sidebar theme should remain custom dark but adapt slightly */
 html.dark aside.bg-navy {
-  background-color: #0d131f !important;
-  border-color: #1e293b !important;
+  background-color: #020817 !important;
+  border-color: rgba(56, 189, 248, 0.15) !important;
 }
 
 /* Header & Card dark overrides */
 html.dark header.bg-white {
-  background-color: #151b26 !important;
-  border-color: #243048 !important;
+  background-color: #020817 !important;
+  border-color: rgba(56, 189, 248, 0.15) !important;
 }
 
 html.dark header.bg-white h2,
 html.dark header.bg-white span,
 html.dark header.bg-white p {
-  color: #f8fafc !important;
+  color: #F8FAFC !important;
 }
 
 html.dark .bg-white {
-  background-color: #151b26 !important;
+  background-color: #06143A !important;
 }
 
 html.dark .border-border {
-  border-color: #243048 !important;
+  border-color: rgba(56, 189, 248, 0.15) !important;
 }
 
 html.dark .text-navy {
-  color: #f8fafc !important;
+  color: #F8FAFC !important;
 }
 
 html.dark .text-charcoal {
-  color: #e2e8f0 !important;
+  color: #E2E8F0 !important;
 }
 
 html.dark .text-mid {
-  color: #94a3b8 !important;
+  color: #94A3B8 !important;
 }
 
 html.dark .bg-mist {
-  background-color: #1e293b !important;
+  background-color: #06143A !important;
 }
 
 html.dark .border-slate {
-  border-color: #1e293b !important;
+  border-color: rgba(56, 189, 248, 0.15) !important;
 }
 
 html.dark input, 
 html.dark textarea, 
 html.dark select {
-  background-color: #1e293b !important;
-  border-color: #243048 !important;
-  color: #f1f5f9 !important;
+  background-color: #06143A !important;
+  border-color: rgba(56, 189, 248, 0.15) !important;
+  color: #F8FAFC !important;
 }
 
 html.dark input::placeholder, 
 html.dark textarea::placeholder {
-  color: #64748b !important;
+  color: #475569 !important;
 }
 
 /* Smooth theme transitions */
@@ -156,3 +192,21 @@ body, header, aside, .bg-white, .border-border, input, textarea, select, button,
               border-color 0.25s cubic-bezier(0.4, 0, 0.2, 1), 
               color 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
+
+/* Dark Mode overrides for opacity modifier classes */
+html.dark .text-charcoal\/95 { color: rgba(248, 250, 252, 0.95) !important; }
+html.dark .text-charcoal\/90 { color: rgba(248, 250, 252, 0.9) !important; }
+html.dark .text-charcoal\/85 { color: rgba(248, 250, 252, 0.85) !important; }
+html.dark .text-charcoal\/80 { color: rgba(226, 232, 240, 0.8) !important; }
+html.dark .text-charcoal\/75 { color: rgba(226, 232, 240, 0.75) !important; }
+html.dark .text-charcoal\/70 { color: rgba(226, 232, 240, 0.7) !important; }
+html.dark .text-charcoal\/60 { color: rgba(148, 163, 184, 0.6) !important; }
+html.dark .text-charcoal\/55 { color: rgba(148, 163, 184, 0.55) !important; }
+html.dark .text-charcoal\/50 { color: rgba(148, 163, 184, 0.5) !important; }
+
+html.dark .text-navy\/90 { color: rgba(248, 250, 252, 0.9) !important; }
+html.dark .text-navy\/80 { color: rgba(226, 232, 240, 0.8) !important; }
+html.dark .text-navy\/70 { color: rgba(226, 232, 240, 0.7) !important; }
+html.dark .text-navy\/60 { color: rgba(148, 163, 184, 0.6) !important; }
+
+

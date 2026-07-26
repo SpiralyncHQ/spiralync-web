@@ -12,10 +12,11 @@
           <span class="bg-navy/5 text-navy text-[10px] font-semibold px-2.5 py-1 rounded-full uppercase tracking-wider">
             {{ career.department }}
           </span>
-          <span class="bg-slate/5 text-slate text-[10px] font-semibold px-2.5 py-1 rounded-full uppercase tracking-wider">
+          <!-- <span class="bg-slate/5 text-black text-[10px] font-semibold px-2.5 py-1 rounded-full uppercase tracking-wider"> -->
+          <span class="bg-mist text-mid text-[10px] font-semibold px-2.5 py-1 rounded-full uppercase tracking-wider">
             {{ career.location }}
           </span>
-          <span class="bg-teal/10 text-teal text-[10px] font-semibold px-2.5 py-1 rounded-full uppercase tracking-wider">
+          <span class="bg-electric-blue/10 text-electric-blue text-[10px] font-semibold px-2.5 py-1 rounded-full uppercase tracking-wider">
             {{ career.type }}
           </span>
           <span v-if="career.salaryRange" class="bg-mist text-mid text-[10px] font-semibold px-2.5 py-1 rounded-full uppercase tracking-wider">
@@ -83,7 +84,7 @@
             </span>
           </div>
           <div>
-            <AppButton variant="teal" size="md" @click="$emit('apply')">
+            <AppButton variant="electric-blue" size="md" @click="$emit('apply')">
               Apply for this role
             </AppButton>
           </div>

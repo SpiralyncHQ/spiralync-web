@@ -10,8 +10,8 @@
               class="h-9 w-auto object-contain transition-transform duration-300 group-hover:scale-105" 
               alt="Spiralync Logo" 
             />
-            <span class="font-display font-extrabold text-2xl tracking-tight text-white group-hover:text-teal! transition-colors">
-              Spira<span class="text-teal">lync</span>
+            <span class="font-display font-extrabold text-2xl tracking-tight text-white group-hover:text-electric-blue! transition-colors">
+              Spira<span class="text-electric-blue">lync</span>
             </span>
           </router-link>
           <p class="text-slate-300 text-sm max-w-sm font-light leading-relaxed">
@@ -51,7 +51,7 @@
 
         <!-- Column 2 — Company -->
         <div class="space-y-4">
-          <h4 class="font-display font-semibold text-xs tracking-wider uppercase text-teal">
+          <h4 class="font-display font-semibold text-xs tracking-wider uppercase text-electric-blue">
             Company
           </h4>
           <ul class="space-y-2 text-sm font-light text-slate-300">
@@ -82,7 +82,7 @@
 
         <!-- Column 3 — Services -->
         <div class="space-y-4">
-          <h4 class="font-display font-semibold text-xs tracking-wider uppercase text-teal">
+          <h4 class="font-display font-semibold text-xs tracking-wider uppercase text-electric-blue">
             Services
           </h4>
           <ul class="space-y-2 text-sm font-light text-slate-300">
@@ -96,7 +96,7 @@
 
         <!-- Column 4 — Contact -->
         <div class="space-y-4">
-          <h4 class="font-display font-semibold text-xs tracking-wider uppercase text-teal">
+          <h4 class="font-display font-semibold text-xs tracking-wider uppercase text-electric-blue">
             Get in Touch
           </h4>
           <address class="text-sm font-light text-slate-300 not-italic leading-relaxed">
@@ -110,7 +110,7 @@
               href="https://maps.google.com/?q=71-75+Shelton+Street+Covent+Garden+London+WC2H+9JQ"
               target="_blank"
               rel="noopener noreferrer"
-              class="block text-teal hover:underline text-xs tracking-wide"
+              class="block text-electric-blue hover:underline text-xs tracking-wide"
             >
               View on Google Maps &rarr;
             </a>
@@ -161,7 +161,7 @@
         
         <div>
           <h4 class="text-base font-bold text-navy mb-1">4. Your Rights</h4>
-          <p>Under UK GDPR, you have the right to access, correct, delete, or port your personal data at any time. To exercise these rights, email <a href="mailto:info@spiralync.com" class="text-teal hover:underline font-medium">info@spiralync.com</a>.</p>
+          <p>Under UK GDPR, you have the right to access, correct, delete, or port your personal data at any time. To exercise these rights, email <a href="mailto:info@spiralync.com" class="text-electric-blue hover:underline font-medium">info@spiralync.com</a>.</p>
         </div>
         
         <div>
@@ -178,7 +178,7 @@
           <h4 class="text-base font-bold text-navy mb-1">7. Contact</h4>
           <p>
             Data Controller: Spiralync Ltd<br />
-            Email: <a href="mailto:info@spiralync.com" class="text-teal hover:underline font-medium">info@spiralync.com</a><br />
+            Email: <a href="mailto:info@spiralync.com" class="text-electric-blue hover:underline font-medium">info@spiralync.com</a><br />
             Address: 71-75 Shelton Street, Covent Garden, London, WC2H 9JQ
           </p>
         </div>
@@ -220,7 +220,7 @@
         
         <div>
           <h4 class="text-base font-bold text-navy mb-1">6. Contact</h4>
-          <p>For any questions regarding these terms, please contact <a href="mailto:info@spiralync.com" class="text-teal hover:underline font-medium">info@spiralync.com</a>.</p>
+          <p>For any questions regarding these terms, please contact <a href="mailto:info@spiralync.com" class="text-electric-blue hover:underline font-medium">info@spiralync.com</a>.</p>
         </div>
       </div>
       <template #footer>

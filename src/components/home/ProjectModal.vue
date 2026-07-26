@@ -18,7 +18,7 @@
         </div>
         
         <div class="flex flex-wrap gap-2 pt-2">
-          <span class="bg-teal/10 text-teal text-xs font-semibold px-3 py-1.5 rounded-full">
+          <span class="bg-electric-blue/10 text-electric-blue text-xs font-semibold px-3 py-1.5 rounded-full">
             Category: {{ getCategoryName(project.category) }}
           </span>
           <span class="bg-mist text-slate font-mono text-[10px] px-3 py-1.5 rounded-full">
@@ -51,7 +51,7 @@
               rel="noopener noreferrer"
               class="inline-block"
             >
-              <AppButton variant="teal" size="md">
+              <AppButton variant="electric-blue" size="md">
                 Visit Website &nearr;
               </AppButton>
             </a>

@@ -5,7 +5,7 @@
         <div class="space-y-6 text-center font-body mb-6">
           <div class="flex items-center justify-center gap-3">
             <img src="@/assets/logo.png" class="h-14 w-auto object-contain" alt="Spiralync Logo" />
-            <span class="font-display font-extrabold text-4xl text-navy">Spira<span class="text-teal">lync</span></span>
+            <span class="font-display font-extrabold text-4xl text-navy">Spira<span class="text-electric-blue">lync</span></span>
           </div>
           <h2 class="text-2xl font-display font-bold text-navy">Administrative Portal</h2>
           <p class="text-sm text-mid font-light">Please sign in to manage project data and applications</p>
@@ -14,7 +14,7 @@
         <form class="space-y-4 font-body" @submit.prevent="handleLogin">
           <div>
             <label class="block text-xs font-semibold text-charcoal uppercase tracking-wider mb-2">Email Address</label>
-            <input v-model="email" type="email" class="w-full px-4 py-2 border border-border rounded-lg focus:outline-hidden focus:border-teal focus:ring-1 focus:ring-teal bg-mist/20" placeholder="admin@spiralync.com" required />
+            <input v-model="email" type="email" class="w-full px-4 py-2 border border-border rounded-lg focus:outline-hidden focus:border-electric-blue focus:ring-1 focus:ring-electric-blue bg-mist/20" placeholder="admin@spiralync.com" required />
           </div>
           <div>
             <label class="block text-xs font-semibold text-charcoal uppercase tracking-wider mb-2">Password</label>
@@ -22,7 +22,7 @@
               <input
                 v-model="password"
                 :type="showPassword ? 'text' : 'password'"
-                class="w-full pl-4 pr-10 py-2 border border-border rounded-lg focus:outline-hidden focus:border-teal focus:ring-1 focus:ring-teal bg-mist/20"
+                class="w-full pl-4 pr-10 py-2 border border-border rounded-lg focus:outline-hidden focus:border-electric-blue focus:ring-1 focus:ring-electric-blue bg-mist/20"
                 placeholder="••••••••"
                 required
               />

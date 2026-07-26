@@ -2,7 +2,7 @@
   <button
     :type="type"
     :disabled="disabled || loading"
-    class="inline-flex items-center justify-center font-body font-semibold transition-all duration-250 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-teal rounded-lg select-none disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
+    class="inline-flex items-center justify-center font-body font-semibold transition-all duration-250 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-electric-blue rounded-lg select-none disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
     :class="[
       variantClasses[variant],
       sizeClasses[size],
@@ -26,7 +26,7 @@ import { computed } from 'vue'
 import AppSpinner from './AppSpinner.vue'
 
 interface Props {
-  variant?: 'primary' | 'secondary' | 'ghost' | 'teal'
+  variant?: 'primary' | 'secondary' | 'ghost' | 'electric-blue'
   size?: 'sm' | 'md' | 'lg'
   loading?: boolean
   disabled?: boolean
@@ -42,10 +42,11 @@ const props = withDefaults(defineProps<Props>(), {
 })
 
 const variantClasses = {
-  primary: 'bg-navy text-white hover:bg-teal hover:border-teal border border-transparent shadow-xs',
-  secondary: 'border border-navy text-navy hover:bg-teal hover:text-white hover:border-teal',
+  primary: 'bg-electric-blue text-white hover:bg-brand-blue border border-transparent shadow-xs focus:ring-electric-blue',
+  // secondary: 'border border-electric-blue text-electric-blue dark:text-white hover:bg-electric-blue/10 focus:ring-electric-blue',
+  secondary: 'border border-electric-blue text-black dark:text-electric-blue  hover:bg-electric-blue/10 focus:ring-electric-blue',
   ghost: 'bg-transparent text-charcoal hover:bg-mist border border-transparent',
-  teal: 'bg-teal text-white hover:bg-navy border border-transparent shadow-xs'
+  'electric-blue': 'bg-electric-blue text-white hover:bg-brand-blue border border-transparent shadow-xs'
 }
 
 const sizeClasses = {

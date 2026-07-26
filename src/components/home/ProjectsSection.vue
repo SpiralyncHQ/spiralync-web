@@ -4,7 +4,7 @@
       
       <!-- Section Header -->
       <div class="space-y-4 mb-12 text-left" data-reveal>
-        <span class="block font-body font-semibold text-teal text-xs tracking-wider uppercase">
+        <span class="block font-body font-semibold text-electric-blue text-xs tracking-wider uppercase">
           Portfolio
         </span>
         <h2 class="font-display font-extrabold text-navy text-3xl sm:text-4xl md:text-5xl leading-tight">
@@ -24,8 +24,8 @@
           class="px-4 py-2 rounded-full text-xs font-body font-semibold border transition-all duration-200 cursor-pointer focus:outline-none"
           :class="[
             activeCategory === cat.id
-              ? 'bg-teal border-teal text-white shadow-xs'
-              : 'border-border bg-white text-charcoal hover:border-teal hover:text-teal'
+              ? 'bg-electric-blue border-electric-blue text-white shadow-xs'
+              : 'border-border bg-white text-charcoal hover:border-electric-blue hover:text-electric-blue'
           ]"
           @click="filterCategory(cat.id)"
         >

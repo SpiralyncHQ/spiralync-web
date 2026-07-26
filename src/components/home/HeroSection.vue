@@ -9,12 +9,12 @@
 
     <!-- Content -->
     <div class="relative z-20 max-w-4xl mx-auto flex flex-col items-center space-y-6">
-      <span class="hero-animate block font-body font-semibold text-teal text-xs sm:text-sm tracking-[0.12em] uppercase">
+      <span class="hero-animate block font-body font-semibold text-electric-blue text-xs sm:text-sm tracking-[0.12em] uppercase">
         London &middot; UK Tech Consultancy
       </span>
       
       <h1 class="hero-animate font-display font-extrabold text-white leading-[1.1] max-w-3xl text-4xl sm:text-5xl md:text-6xl lg:text-7xl">
-        We build digital products that <span class="text-teal">actually work.</span>
+        We build digital products that <span class="text-electric-blue">actually work.</span>
       </h1>
       
       <p class="hero-animate font-body font-normal text-white/80 max-w-2xl text-sm sm:text-base md:text-lg leading-relaxed">
@@ -22,7 +22,7 @@
       </p>
       
       <div class="hero-animate flex flex-col sm:flex-row gap-4 pt-4">
-        <AppButton variant="teal" size="lg" @click="scrollToSection('quote')">
+        <AppButton variant="electric-blue" size="lg" @click="scrollToSection('quote')">
           Get a Quote &rarr;
         </AppButton>
         <AppButton variant="secondary" size="lg" class="border-white! text-white! hover:bg-white! hover:text-navy! hover:border-white!" @click="scrollToSection('projects')">

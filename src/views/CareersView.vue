@@ -13,11 +13,11 @@
       <div class="absolute inset-0 opacity-10 repeating-diagonal-lines"></div>
       
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 space-y-6">
-        <span class="block font-body font-semibold text-teal text-xs sm:text-sm tracking-widest uppercase">
+        <span class="block font-body font-semibold text-electric-blue text-xs sm:text-sm tracking-widest uppercase">
           Join Spiralync
         </span>
         <h1 class="font-display font-extrabold text-3xl sm:text-4xl md:text-5xl leading-tight max-w-3xl mx-auto">
-          Work on things that <span class="text-teal">matter.</span>
+          Work on things that <span class="text-electric-blue">matter.</span>
         </h1>
         <p class="font-body font-light text-slate-300 text-sm sm:text-base md:text-lg max-w-2xl mx-auto leading-relaxed">
           We're a small, senior team. Every person here has real impact. We hire for curiosity, craft, and care.
@@ -91,7 +91,7 @@
             <h2 class="font-display font-extrabold text-navy text-2xl sm:text-3xl">
               Open Positions
             </h2>
-            <span class="bg-teal text-white text-xs font-semibold px-2.5 py-1 rounded-full shadow-xs">
+            <span class="bg-electric-blue text-white text-xs font-semibold px-2.5 py-1 rounded-full shadow-xs">
               {{ activeCareers.length }} Available
             </span>
           </div>
@@ -121,7 +121,7 @@
               We do keep a talent pool though. If you think you'd be a great fit for Spiralync, submit a speculative application.
             </p>
           </div>
-          <AppButton variant="teal" size="md" @click="openSpeculativeApplication">
+          <AppButton variant="electric-blue" size="md" @click="openSpeculativeApplication">
             Send Us Your CV &rarr;
           </AppButton>
         </div>

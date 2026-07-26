@@ -26,7 +26,7 @@
             @click="toggleTheme"
             :aria-label="isDark ? 'Switch to light theme' : 'Switch to dark theme'"
           >
-            <SunIcon v-if="isDark" class="w-5 h-5 text-teal" />
+            <SunIcon v-if="isDark" class="w-5 h-5 text-electric-blue" />
             <MoonIcon v-else class="w-5 h-5 text-navy" />
           </button>
           <slot name="header-actions" />

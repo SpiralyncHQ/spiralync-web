@@ -13,11 +13,11 @@
       <div class="absolute inset-0 opacity-5 bg-[linear-gradient(to_right,rgba(255,255,255,0.1)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.1)_1px,transparent_1px)] bg-[size:4rem_4rem]"></div>
       
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 space-y-6">
-        <span class="block font-body font-semibold text-teal text-xs sm:text-sm tracking-widest uppercase">
+        <span class="block font-body font-semibold text-electric-blue text-xs sm:text-sm tracking-widest uppercase">
           Spiralync Blog
         </span>
         <h1 class="font-display font-extrabold text-3xl sm:text-4xl md:text-5xl leading-tight max-w-3xl mx-auto">
-          Insights, builds, and things we've <span class="text-teal">learned.</span>
+          Insights, builds, and things we've <span class="text-electric-blue">learned.</span>
         </h1>
         <p class="font-body font-light text-slate-300 text-sm sm:text-base md:text-lg max-w-2xl mx-auto leading-relaxed">
           Engineering articles, project write-ups, and thoughts from the Spiralync team.
@@ -32,7 +32,7 @@
             <input
               v-model="searchQuery"
               type="text"
-              class="w-full pl-12 pr-4 py-3 bg-white text-navy font-body text-sm rounded-full border border-border focus:outline-hidden focus:ring-2 focus:ring-teal/30 focus:border-teal placeholder-mid shadow-lg"
+              class="w-full pl-12 pr-4 py-3 bg-white text-navy font-body text-sm rounded-full border border-border focus:outline-hidden focus:ring-2 focus:ring-electric-blue/30 focus:border-electric-blue placeholder-mid shadow-lg"
               placeholder="Search articles..."
             />
             <button
@@ -61,8 +61,8 @@
             class="px-4 py-2 rounded-full text-xs font-body font-semibold border transition-all duration-200 cursor-pointer focus:outline-none"
             :class="[
               activeCategory === cat
-                ? 'bg-teal border-teal text-white shadow-xs'
-                : 'border-border bg-white text-charcoal hover:border-teal hover:text-teal'
+                ? 'bg-electric-blue border-electric-blue text-white shadow-xs'
+                : 'border-border bg-white text-charcoal hover:border-electric-blue hover:text-electric-blue'
             ]"
             @click="filterCategory(cat)"
           >
@@ -104,7 +104,7 @@
           </p>
           <button
             type="button"
-            class="text-teal hover:underline text-sm font-semibold cursor-pointer focus:outline-none"
+            class="text-electric-blue hover:underline text-sm font-semibold cursor-pointer focus:outline-none"
             @click="clearFilters"
           >
             Clear filters
