@@ -71,61 +71,23 @@
     </section>
 
     <!-- Open Roles section -->
-    <main class="min-h-[50vh] bg-mist/20 py-16 sm:py-24">
-      <div class="max-w-4xl mx-auto px-4 sm:px-6">
-        
-        <!-- Skeletons Loader -->
-        <div v-if="contentStore.loading" class="space-y-4">
-          <div v-for="i in 2" :key="i" class="bg-white border border-border p-6 rounded-card animate-pulse flex flex-col gap-4">
-            <div class="h-6 bg-mist rounded w-1/3"></div>
-            <div class="h-4 bg-mist rounded w-1/2"></div>
-            <div class="h-8 bg-mist rounded w-24 ml-auto"></div>
+    <main class="min-h-[50vh] bg-mist/20 py-16 sm:py-24 flex items-center justify-center">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 w-full">
+        <!-- Coming Soon Box -->
+        <div class="relative bg-white/40 backdrop-blur-md border border-border/80 rounded-card p-12 text-center max-w-2xl mx-auto shadow-sm" data-reveal>
+          <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-electric-blue/10 text-electric-blue mb-4">
+            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
           </div>
-        </div>
-
-        <!-- Open Roles list -->
-        <div v-else-if="activeCareers.length > 0" class="space-y-8">
-          
-          <!-- Header and Role count -->
-          <div class="flex items-center justify-between border-b border-border pb-4" data-reveal>
-            <h2 class="font-display font-extrabold text-navy text-2xl sm:text-3xl">
-              Open Positions
-            </h2>
-            <span class="bg-electric-blue text-white text-xs font-semibold px-2.5 py-1 rounded-full shadow-xs">
-              {{ activeCareers.length }} Available
-            </span>
-          </div>
-
-          <!-- Accordion roles container -->
-          <div class="space-y-4" data-reveal data-reveal-delay="0.1">
-            <div v-for="career in activeCareers" :key="career.id">
-              <CareerCard
-                :career="career"
-                :expanded="expandedRoleId === career.id"
-                @toggle="toggleRoleExpansion(career.id)"
-                @apply="openApplication(career)"
-              />
-            </div>
-          </div>
-
-        </div>
-
-        <!-- Empty State speculative application -->
-        <div v-else class="py-12 text-center max-w-md mx-auto space-y-6" data-reveal>
-          <div class="w-16 h-16 bg-mist rounded-full flex items-center justify-center text-navy/40 mx-auto">
-            <SearchIcon class="w-8 h-8" />
-          </div>
-          <div class="space-y-2">
-            <h3 class="font-display font-bold text-navy text-xl">No open roles right now.</h3>
-            <p class="font-body font-light text-mid text-sm leading-relaxed">
-              We do keep a talent pool though. If you think you'd be a great fit for Spiralync, submit a speculative application.
-            </p>
-          </div>
-          <AppButton variant="electric-blue" size="md" @click="openSpeculativeApplication">
-            Send Us Your CV &rarr;
+          <h3 class="font-display font-extrabold text-navy text-xl sm:text-2xl mb-2">No Open Roles Right Now</h3>
+          <p class="font-body font-normal text-mid text-sm sm:text-base max-w-md mx-auto leading-relaxed mb-6">
+            We are not actively hiring at the moment, but we are always keen to connect with talented builders and problem solvers.
+          </p>
+          <AppButton variant="secondary" size="md" @click="openSpeculativeApplication">
+            Send Speculative Application &rarr;
           </AppButton>
         </div>
-
       </div>
     </main>
 
@@ -138,14 +100,11 @@
 
   </div>
 </template>
-
 <script setup lang="ts">
-import { ref, computed, onMounted } from 'vue'
-import { Search as SearchIcon } from 'lucide-vue-next'
+import { ref, onMounted } from 'vue'
 import { useContentStore } from '@/stores/content'
 import { useScrollReveal } from '@/composables/useScrollReveal'
 import { useHead } from '@/composables/useHead'
-import CareerCard from '@/components/careers/CareerCard.vue'
 import ApplicationModal from '@/components/careers/ApplicationModal.vue'
 import AppButton from '@/components/common/AppButton.vue'
 import type { CareerListing } from '@/types'
@@ -165,80 +124,8 @@ useHead(() => ({
 // Scroll reveals
 useScrollReveal()
 
-const expandedRoleId = ref<string | null>(null)
 const isModalOpen = ref(false)
 const selectedCareer = ref<CareerListing | null>(null)
-
-// Mock static fallbacks
-const mockCareers: CareerListing[] = [
-  {
-    id: 'snr-flutter-dev',
-    title: 'Senior Flutter Developer',
-    department: 'Engineering',
-    location: 'London / Hybrid',
-    type: 'Full-time',
-    salaryRange: '£65k - £80k',
-    description: '<p>We are seeking a senior mobile engineer to lead Flutter architecture across startup and enterprise client projects. You will collaborate with design leads to ship offline-first apps that are exceptionally fast and beautifully animated.</p>',
-    responsibilities: [
-      'Lead design and build of secure cross-platform Flutter applications',
-      'Write robust, high-coverage widget and integration tests',
-      'Mentor junior and mid-level developers within client teams',
-      'Architect local synchronization systems using SQLite / Isar'
-    ],
-    requirements: [
-      '4+ years of professional mobile experience (2+ years with Flutter)',
-      'Expertise in state management libraries (e.g., Riverpod, Bloc)',
-      'Familiarity with native platform integrations (Kotlin, Swift)',
-      'Strong communication skills and startup mindset'
-    ],
-    deadline: { seconds: 1789000000, nanoseconds: 0 } as any,
-    active: true,
-    createdAt: { seconds: 1782200000, nanoseconds: 0 } as any
-  },
-  {
-    id: 'tech-consultant',
-    title: 'Technology Consultant & Architect',
-    department: 'Consulting',
-    location: 'London / Hybrid',
-    type: 'Contract',
-    salaryRange: '£550 - £700 / day',
-    description: '<p>Join our consultancy team helping enterprise customers define cloud migration strategies, audit legacy system architectures, and lead modern software engineering processes.</p>',
-    responsibilities: [
-      'Conduct technical architecture audits for scaling scaleups and startups',
-      'Formulate cloud migration roadmaps (AWS/GCP serverless environments)',
-      'Facilitate product discovery workshops with senior executives',
-      'Assess technology risk, security, and developer pipeline velocity'
-    ],
-    requirements: [
-      '6+ years of consulting or enterprise architecture experience',
-      'Hands-on knowledge of cloud networks, data scaling, and containerisation',
-      'Strong analytical skills and writing clear technical advisory blueprints',
-      'Ability to influence technical and non-technical business leaders'
-    ],
-    deadline: { seconds: 1789000000, nanoseconds: 0 } as any,
-    active: true,
-    createdAt: { seconds: 1782200000, nanoseconds: 0 } as any
-  }
-]
-
-// All active positions
-const activeCareers = computed<CareerListing[]>(() => {
-  const list = contentStore.careers.length === 0 ? mockCareers : contentStore.careers
-  return list.filter(c => c.active)
-})
-
-function toggleRoleExpansion(roleId: string) {
-  if (expandedRoleId.value === roleId) {
-    expandedRoleId.value = null
-  } else {
-    expandedRoleId.value = roleId
-  }
-}
-
-function openApplication(career: CareerListing) {
-  selectedCareer.value = career
-  isModalOpen.value = true
-}
 
 function openSpeculativeApplication() {
   selectedCareer.value = null
