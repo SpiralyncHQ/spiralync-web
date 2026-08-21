@@ -16,9 +16,10 @@ export function useTheme() {
 
   function initTheme() {
     const saved = localStorage.getItem('theme')
-    const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
+    // const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
     
-    if (saved === 'dark' || (!saved && systemPrefersDark)) {
+    // if (saved === 'dark' || (!saved && systemPrefersDark)) {
+    if (saved === 'dark') {
       isDark.value = true
       document.documentElement.classList.add('dark')
     } else {

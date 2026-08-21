@@ -35,9 +35,8 @@
         </div>
       </div>
 
-      <!-- Swiper Carousel -->
-      <div class="relative overflow-visible" data-reveal data-reveal-delay="0.2">
-        <!-- We use standard Swiper elements -->
+      <!-- Testimonials Content / Placeholder -->
+      <div v-if="testimonials.length > 0" class="relative overflow-visible" data-reveal data-reveal-delay="0.2">
         <Swiper
           :modules="[Autoplay, Navigation]"
           :loop="true"
@@ -61,20 +60,15 @@
           <SwiperSlide v-for="item in testimonials" :key="item.id">
             <AppCard class="flex flex-col h-full justify-between select-none p-6 text-left border border-border bg-white rounded-card">
               <div class="space-y-4">
-                <!-- Stars -->
                 <div class="flex gap-0.5 text-electric-blue text-lg leading-none" aria-hidden="true">
                   <span v-for="i in 5" :key="i">
                     {{ i <= item.rating ? '★' : '☆' }}
                   </span>
                 </div>
-                
-                <!-- Quote text -->
                 <blockquote class="font-body italic text-navy text-sm sm:text-base leading-relaxed line-clamp-5">
                   "{{ item.review }}"
                 </blockquote>
               </div>
-
-              <!-- Author details -->
               <div class="flex items-center gap-4 pt-6 border-t border-border mt-6">
                 <img
                   v-if="item.clientPhotoUrl"
@@ -88,7 +82,6 @@
                 >
                   {{ getInitials(item.clientName) }}
                 </div>
-                
                 <div class="text-left font-body">
                   <h4 class="font-bold text-navy text-sm">{{ item.clientName }}</h4>
                   <p class="text-mid text-xs">{{ item.clientTitle }} &middot; {{ item.clientCompany }}</p>
@@ -97,6 +90,19 @@
             </AppCard>
           </SwiperSlide>
         </Swiper>
+      </div>
+
+      <!-- Placeholder Coming Soon Box -->
+      <div v-else class="mt-8 relative bg-white/40 backdrop-blur-md border border-border/80 rounded-card p-12 text-center max-w-2xl mx-auto shadow-sm" data-reveal data-reveal-delay="0.1">
+        <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-electric-blue/10 text-electric-blue mb-4">
+          <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+          </svg>
+        </div>
+        <h3 class="font-display font-extrabold text-navy text-xl sm:text-2xl mb-2">Client Reviews Coming Soon</h3>
+        <p class="font-body font-normal text-mid text-sm sm:text-base max-w-md mx-auto leading-relaxed">
+          We are currently gathering feedback from our initial launch partners. Verified testimonials will be published shortly.
+        </p>
       </div>
 
     </div>
@@ -121,41 +127,8 @@ onMounted(() => {
   contentStore.fetchTestimonials()
 })
 
-const mockTestimonials = [
-  {
-    id: '1',
-    clientName: 'Sarah Jenkins',
-    clientTitle: 'CTO',
-    clientCompany: 'Reisty Systems',
-    review: 'Spiralync did not just write code; they understood our business challenges from day one. Their work on our offline-first Flutter POS app has been game-changing. We saw a 30% reduction in sync latency and zero data dropouts.',
-    rating: 5,
-    order: 1,
-    clientPhotoUrl: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=120&h=120&q=80'
-  },
-  {
-    id: '2',
-    clientName: 'James Carter',
-    clientTitle: 'Founder',
-    clientCompany: 'London Freight Co',
-    review: 'Excellent engineering and highly professional consultancy. They delivered our logistics dashboard ahead of schedule and with outstanding attention to performance. Our freight dispatch operators love the new route planning interface.',
-    rating: 5,
-    order: 2,
-    clientPhotoUrl: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&h=120&q=80'
-  },
-  {
-    id: '3',
-    clientName: 'Elena Rostova',
-    clientTitle: 'Head of Innovation',
-    clientCompany: 'AeroTech UK',
-    review: 'The senior-level attention we received was unmatched. Spiralync helped us validate our ideas in their Innovation Lab in record time. They are responsive, technically excellent, and know how to communicate.',
-    rating: 5,
-    order: 3,
-    clientPhotoUrl: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=120&h=120&q=80'
-  }
-]
-
 const testimonials = computed(() => {
-  return contentStore.testimonials.length === 0 ? mockTestimonials : contentStore.testimonials
+  return contentStore.testimonials
 })
 
 function getInitials(name: string): string {
