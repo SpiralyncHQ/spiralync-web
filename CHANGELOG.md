@@ -4,6 +4,15 @@ All notable changes to the **Spiralync Web App** project will be documented in t
 
 ---
 
+## [Unreleased] - 2026-08-21
+
+### Changed
+- **Projects Section:** Muted active grids and category buttons, replacing them with a premium glassmorphic "Coming Soon" card layout. Cleaned up unused variables and imports.
+- **Blog Page:** Muted active lists and posts, replacing the main content area with an elegant "Insights & Articles Coming Soon" banner box.
+- **Careers Page:** Muted job lists and accordions while preserving culture values and speculative application forms, adding a themed "No Open Roles Right Now" Coming Soon notice.
+- **Testimonials Section:** Replaced default mock testimonials with a styled "Client Reviews Coming Soon" notice whenever the Firestore database is empty.
+- **Theme Settings:** Refactored theme initialization logic to bypass macOS system preferences and only load dark mode when manually selected by the user.
+
 ## [Unreleased] - 2026-07-25
 
 ### Added
